@@ -312,21 +312,57 @@
         "message": "શીર્ષક, વપરાશકર્તાનામ અથવા સાઇટ"
     },
     "search_hint": {
-        "message": "આ સાઇટના લોગિન શોધે છે."
-    },
-    "search_in_keepassxc": {
-        "message": "KeePassXC માં શોધો"
-    },
-    "search_results": {
-        "message": "મળ્યા: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "આ સાઇટ અને તમારા સમગ્ર ડેટાબેઝમાં શોધે છે."
     },
     "search_all": {
         "message": "આ સાઇટની એન્ટ્રીઓ"
     },
     "search_empty": {
         "message": "કંઈ મળ્યું નથી"
+    },
+    "search_all_entries": {
+        "message": "બધી એન્ટ્રીઓ"
+    },
+    "search_database_denied": {
+        "message": "સમગ્ર ડેટાબેઝમાં શોધ બંધ છે."
+    },
+    "search_entry_unavailable": {
+        "message": "આ એન્ટ્રીમાં બ્રાઉઝર માટે લોગિન કે પાસવર્ડ ઉપલબ્ધ નથી."
+    },
+    "search_database_unsupported": {
+        "message": "સમગ્ર ડેટાબેઝમાં શોધ ઉપલબ્ધ નથી. ખાતરી કરો કે KeePassXC 2.8 અથવા નવું ચાલી રહ્યું છે."
+    },
+    "search_help_title": {
+        "message": "સમગ્ર ડેટાબેઝમાં શોધ સક્ષમ કરો"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC ખોલો."
+    },
+    "search_help_step_settings": {
+        "message": "KeePassXC → સેટિંગ્સ… → બ્રાઉઝર એકીકરણ પર જાઓ."
+    },
+    "search_help_step_toggle": {
+        "message": "«કનેક્ટ થયેલા ડેટાબેઝમાંની બધી એન્ટ્રીઓની મર્યાદિત ઍક્સેસને મંજૂરી આપો» ચાલુ કરો."
+    },
+    "search_help_step_check": {
+        "message": "અહીં પાછા આવો અને «ફરી તપાસો» દબાવો."
+    },
+    "search_help_note": {
+        "message": "એક્સ્ટેન્શનને એન્ટ્રીઓના શીર્ષકો અને URL દેખાશે. લોગિન અને પાસવર્ડ હજી પણ ફક્ત તમે પસંદ કરેલી એન્ટ્રી માટે જ માંગવામાં આવશે."
+    },
+    "search_help_open": {
+        "message": "કેવી રીતે સક્ષમ કરવું"
+    },
+    "search_help_check": {
+        "message": "ફરી તપાસો"
+    },
+    "search_help_close": {
+        "message": "બંધ કરો"
+    },
+    "search_help_still_off": {
+        "message": "હજી પણ બંધ છે. KeePassXC માં સેટિંગ સક્ષમ કરો અને ફરી પ્રયાસ કરો."
+    },
+    "search_help_enabled": {
+        "message": "સમગ્ર ડેટાબેઝમાં શોધ ચાલુ છે."
     }
 }

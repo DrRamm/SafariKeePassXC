@@ -6,5 +6,9 @@
 	<array>
 		<string>$(AppIdentifierPrefix)yauheni.tech.SafariKeePassXC</string>
 	</array>
+	<key>com.apple.security.temporary-exception.sbpl</key>
+	<array>
+		<string>(allow network-outbound (subpath "/private/tmp/"))</string>
+	</array>
 </dict>
 </plist>

@@ -312,21 +312,57 @@
         "message": "ਸਿਰਲੇਖ, ਵਰਤੋਂਕਾਰ ਨਾਮ ਜਾਂ ਸਾਈਟ"
     },
     "search_hint": {
-        "message": "ਇਸ ਸਾਈਟ ਦੇ ਲੌਗਇਨ ਖੋਜਦਾ ਹੈ।"
-    },
-    "search_in_keepassxc": {
-        "message": "KeePassXC ਵਿੱਚ ਖੋਜੋ"
-    },
-    "search_results": {
-        "message": "ਮਿਲੇ: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "ਇਸ ਸਾਈਟ ਅਤੇ ਤੁਹਾਡੇ ਪੂਰੇ ਡੇਟਾਬੇਸ ਵਿੱਚ ਖੋਜਦਾ ਹੈ।"
     },
     "search_all": {
         "message": "ਇਸ ਸਾਈਟ ਦੀਆਂ ਐਂਟਰੀਆਂ"
     },
     "search_empty": {
         "message": "ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ"
+    },
+    "search_all_entries": {
+        "message": "ਸਾਰੀਆਂ ਐਂਟਰੀਆਂ"
+    },
+    "search_database_denied": {
+        "message": "ਪੂਰੇ ਡੇਟਾਬੇਸ ਵਿੱਚ ਖੋਜ ਬੰਦ ਹੈ।"
+    },
+    "search_entry_unavailable": {
+        "message": "ਇਸ ਐਂਟਰੀ ਵਿੱਚ ਬ੍ਰਾਊਜ਼ਰ ਲਈ ਕੋਈ ਲੌਗਇਨ ਜਾਂ ਪਾਸਵਰਡ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+    },
+    "search_database_unsupported": {
+        "message": "ਪੂਰੇ ਡੇਟਾਬੇਸ ਵਿੱਚ ਖੋਜ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਯਕੀਨੀ ਬਣਾਓ ਕਿ KeePassXC 2.8 ਜਾਂ ਨਵਾਂ ਚੱਲ ਰਿਹਾ ਹੈ।"
+    },
+    "search_help_title": {
+        "message": "ਪੂਰੇ ਡੇਟਾਬੇਸ ਵਿੱਚ ਖੋਜ ਸਮਰੱਥ ਕਰੋ"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC ਖੋਲ੍ਹੋ।"
+    },
+    "search_help_step_settings": {
+        "message": "KeePassXC → ਸੈਟਿੰਗਾਂ… → ਬ੍ਰਾਊਜ਼ਰ ਏਕੀਕਰਣ 'ਤੇ ਜਾਓ।"
+    },
+    "search_help_step_toggle": {
+        "message": "«ਕਨੈਕਟ ਕੀਤੇ ਡੇਟਾਬੇਸ ਵਿੱਚ ਸਾਰੀਆਂ ਐਂਟਰੀਆਂ ਤੱਕ ਸੀਮਿਤ ਪਹੁੰਚ ਦੀ ਆਗਿਆ ਦਿਓ» ਚਾਲੂ ਕਰੋ।"
+    },
+    "search_help_step_check": {
+        "message": "ਇੱਥੇ ਵਾਪਸ ਆਓ ਅਤੇ «ਦੁਬਾਰਾ ਜਾਂਚੋ» ਦਬਾਓ।"
+    },
+    "search_help_note": {
+        "message": "ਐਕਸਟੈਂਸ਼ਨ ਨੂੰ ਐਂਟਰੀਆਂ ਦੇ ਸਿਰਲੇਖ ਅਤੇ URL ਦਿਖਣਗੇ। ਲੌਗਇਨ ਅਤੇ ਪਾਸਵਰਡ ਅਜੇ ਵੀ ਸਿਰਫ਼ ਤੁਹਾਡੀ ਚੁਣੀ ਐਂਟਰੀ ਲਈ ਮੰਗੇ ਜਾਣਗੇ।"
+    },
+    "search_help_open": {
+        "message": "ਕਿਵੇਂ ਸਮਰੱਥ ਕਰੀਏ"
+    },
+    "search_help_check": {
+        "message": "ਦੁਬਾਰਾ ਜਾਂਚੋ"
+    },
+    "search_help_close": {
+        "message": "ਬੰਦ ਕਰੋ"
+    },
+    "search_help_still_off": {
+        "message": "ਅਜੇ ਵੀ ਬੰਦ ਹੈ। KeePassXC ਵਿੱਚ ਸੈਟਿੰਗ ਸਮਰੱਥ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+    },
+    "search_help_enabled": {
+        "message": "ਪੂਰੇ ਡੇਟਾਬੇਸ ਵਿੱਚ ਖੋਜ ਚਾਲੂ ਹੈ।"
     }
 }

@@ -312,21 +312,57 @@
         "message": "Àkọlé, orúkọ aṣàmúlò tàbí ojú-ìwé"
     },
     "search_hint": {
-        "message": "Ń wá àwọn ìwọlé fún ojú-ìwé yìí."
-    },
-    "search_in_keepassxc": {
-        "message": "Wá nínú KeePassXC"
-    },
-    "search_results": {
-        "message": "A rí: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "Ń wá lórí ojúlé yìí àti gbogbo ibi ìpamọ́ rẹ."
     },
     "search_all": {
         "message": "Àwọn àkọsílẹ̀ fún ojú-ìwé yìí"
     },
     "search_empty": {
         "message": "A kò rí nǹkan"
+    },
+    "search_all_entries": {
+        "message": "Gbogbo àwọn titẹsi"
+    },
+    "search_database_denied": {
+        "message": "Ìwá káàkiri ibi ìpamọ́ dúró."
+    },
+    "search_entry_unavailable": {
+        "message": "Titẹsi yìí kò ní ọ̀rọ̀ ìwọlé tàbí ọ̀rọ̀ ìpamọ́ tí ó wà fún aṣàwákiri."
+    },
+    "search_database_unsupported": {
+        "message": "Wíwá káàkiri ibi ìpamọ́ kò sí. Rí i dájú pé KeePassXC 2.8 tàbí tuntun ń ṣiṣẹ́."
+    },
+    "search_help_title": {
+        "message": "Mú ìwá káàkiri ibi ìpamọ́ ṣiṣẹ́"
+    },
+    "search_help_step_open": {
+        "message": "Ṣí KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "Lọ sí KeePassXC → Ètò… → Ìsopọ̀ aṣàwákiri."
+    },
+    "search_help_step_toggle": {
+        "message": "Tan «Gbà àyè lódi sí gbogbo àwọn titẹsi nínú àwọn ibi ìpamọ́ tí a so pọ̀»."
+    },
+    "search_help_step_check": {
+        "message": "Padà síbí kí o sì tẹ «Ṣàyẹ̀wò lẹ́ẹ̀kan sí i»."
+    },
+    "search_help_note": {
+        "message": "Àfikún yóò rí àkọlé àti URL àwọn titẹsi. Orúkọ olùmúlò àti ọ̀rọ̀ ìpamọ́ ṣì ní ìbéèrè fún titẹsi tí o yàn nìkan."
+    },
+    "search_help_open": {
+        "message": "Bí a ṣe ń mú un ṣiṣẹ́"
+    },
+    "search_help_check": {
+        "message": "Ṣàyẹ̀wò lẹ́ẹ̀kan sí i"
+    },
+    "search_help_close": {
+        "message": "Pàdé"
+    },
+    "search_help_still_off": {
+        "message": "Ó ṣì dúró. Mú ètò náà ṣiṣẹ́ ní KeePassXC kí o sì gbìyànjú lẹ́ẹ̀kan sí i."
+    },
+    "search_help_enabled": {
+        "message": "Ìwá káàkiri ibi ìpamọ́ ti ṣiṣẹ́."
     }
 }

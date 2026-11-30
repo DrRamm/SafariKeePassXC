@@ -334,23 +334,57 @@
         "message": "Название, имя пользователя или сайт"
     },
     "search_hint": {
-        "message": "Ищет логины для этого сайта."
-    },
-    "search_in_keepassxc": {
-        "message": "Искать в KeePassXC"
-    },
-    "search_results": {
-        "message": "Найдено: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
+        "message": "Ищет по этому сайту и всей базе."
     },
     "search_all": {
         "message": "Записи для этого сайта"
     },
     "search_empty": {
         "message": "Ничего не найдено"
+    },
+    "search_all_entries": {
+        "message": "Все записи"
+    },
+    "search_database_denied": {
+        "message": "Поиск по всей базе выключен."
+    },
+    "search_entry_unavailable": {
+        "message": "В этой записи нет логина или пароля, доступных браузеру."
+    },
+    "search_database_unsupported": {
+        "message": "Поиск по всей базе недоступен. Убедитесь, что запущен KeePassXC 2.8 или новее."
+    },
+    "search_help_title": {
+        "message": "Включите поиск по всей базе"
+    },
+    "search_help_step_open": {
+        "message": "Откройте KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "Перейдите в KeePassXC → Настройки… → Интеграция с браузером."
+    },
+    "search_help_step_toggle": {
+        "message": "Включите «Разрешить ограниченный доступ ко всем записям в подключённых базах»."
+    },
+    "search_help_step_check": {
+        "message": "Вернитесь сюда и нажмите «Проверить снова»."
+    },
+    "search_help_note": {
+        "message": "Расширение увидит названия и URL записей. Логин и пароль по-прежнему запрашиваются только для выбранной записи."
+    },
+    "search_help_open": {
+        "message": "Как включить"
+    },
+    "search_help_check": {
+        "message": "Проверить снова"
+    },
+    "search_help_close": {
+        "message": "Закрыть"
+    },
+    "search_help_still_off": {
+        "message": "Пока выключено. Включите настройку в KeePassXC и попробуйте снова."
+    },
+    "search_help_enabled": {
+        "message": "Поиск по всей базе включён."
     }
 }

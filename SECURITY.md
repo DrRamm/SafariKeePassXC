@@ -16,11 +16,11 @@ released.
 Security-relevant areas include:
 
 - The `BridgeServer` Unix socket relay between the sandboxed Safari extension and the host app, and
-  its token-based authentication (`BridgeToken.swift`)
+  its code-signature peer authentication (`BridgeServer.swift`)
 - The KeePassXC-Browser protocol implementation and its NaCl/libsodium encryption
   (`KeePassXCClient.swift`, `KeePassXCCrypto.swift`)
-- Keychain usage for storing the bridge token and the KeePassXC association (data protection
-  keychain)
+- Keychain usage for storing the KeePassXC association (data-protection keychain in signed builds,
+  default Keychain in unsigned builds — see Native side)
 - The Safari extension's native messaging and content-script handling of credentials
 
 General bugs that don't have security impact (UI glitches, autofill not matching a site, etc.)
@@ -38,10 +38,10 @@ Safari Extension (sandboxed)  <--Unix socket-->  Host App (BridgeServer)  <--Uni
 ```
 
 - **Host app ↔ KeePassXC:** encrypted with the KeePassXC-Browser protocol (NaCl `crypto_box`).
-- **Safari extension ↔ host app:** a local Unix socket inside the extension's sandbox container.
-  Every connection must first present a random 32-byte token generated at launch and stored in the
-  shared Keychain access group; the messages on this link are *not* encrypted a second time. They
-  never leave your Mac.
+- **Safari extension ↔ host app:** a local Unix socket in `/private/tmp`, the only fixed location
+  both the unsandboxed host app and the sandboxed extension can reach. The host checks the peer's
+  code signature (bundle identifier and cdhash of the embedded `.appex`) before serving a request;
+  the messages on this link are *not* encrypted a second time. They never leave your Mac.
 - **Clipboard:** generated passwords and TOTP codes you copy from the popup are placed on the system
   clipboard and stay there until something else is copied. Clipboard managers or Universal
   Clipboard (Handoff) may keep or sync them.
@@ -55,12 +55,14 @@ Everything listed here can be checked against the source in this repository.
 - **Only KeePassXC can decrypt the traffic.** The host app speaks the KeePassXC-Browser protocol:
   X25519 key exchange plus `crypto_box` (XSalsa20-Poly1305) authenticated encryption. The extension
   never sees KeePassXC's private key.
-- **Only the real extension can use the bridge.** The host app generates a fresh random 32-byte token
-  on every launch and stores it in the shared Keychain access group. A connection that does not
-  present the correct token (compared in constant time) is rejected before any request is processed
-  (`SafariKeePassXC/KeePassXC/BridgeServer.swift`, `BridgeToken.swift`).
-- **The extension is sandboxed.** It cannot open files, spawn processes, or reach the network. Its
-  only way out is `nativeMessaging` to the containing app.
+- **Only the real extension can use the bridge.** The socket lives in `/private/tmp`, so any local
+  process can reach it, but the host reads the peer's audit token and verifies its code signature:
+  the bundle identifier must be `yauheni.tech.SafariKeePassXC.Extension` and the cdhash must match
+  the embedded `.appex` that ships inside the app bundle. A connection that fails this check is
+  rejected before any request is processed (`SafariKeePassXC/KeePassXC/BridgeServer.swift`).
+- **The extension is sandboxed.** It cannot open arbitrary files, spawn processes, or reach the
+  network. Its only exception is `network-outbound` to `/private/tmp` for the bridge socket; its
+  only other way out is `nativeMessaging` to the containing app.
 - **Autofill stays in the top frame.** `all_frames` is disabled for every content script, so
   embedded cross-origin iframes can never receive credentials.
 - **Passkeys are validated twice.** The page-world adapter only runs on HTTPS, the background script
@@ -69,8 +71,10 @@ Everything listed here can be checked against the source in this repository.
   (`background.js`, `scripts/update-public-suffixes.py`). The native handler re-checks the request
   shape (`SafariWebExtensionHandler.swift`, `PasskeyRequest.swift`).
 - **Every socket operation has a timeout**, so a hung peer cannot block the app forever.
-- **Releases are signed and notarized.** See
-  [Verifying a release](docs/RELEASING.md#verifying-a-release).
+- **Releases are ad-hoc signed, not notarized.** The Apple Developer Program license is currently
+  revoked, so releases are notarized neither by Apple nor signed with a Developer ID certificate.
+  Every release is an unsigned ZIP (ad-hoc signed, no provisioning profile) with a SHA-256 checksum.
+  See [Verifying a release](docs/RELEASING.md#verifying-a-release).
 
 ## Permissions
 
@@ -102,16 +106,16 @@ the page. All other extension resources (popup, background, locales, icons) are 
 ## Native side
 
 - The Safari extension itself is sandboxed and only talks to the host app through the
-  token-authenticated bridge socket.
+  signature-authenticated bridge socket.
 - The host app is **not** sandboxed, because a sandboxed app cannot reach KeePassXC's Unix socket.
   A compromise of the host app therefore has the privileges of the user — this is a deliberate,
   documented trade-off.
-- Both targets share a single Keychain access group,
-  `$(AppIdentifierPrefix)yauheni.tech.SafariKeePassXC` (that is
-  `<TeamID>.yauheni.tech.SafariKeePassXC` at runtime), for the bridge token and the KeePassXC
-  association. Items use the data-protection keychain with
-  `kSecAttrAccessibleWhenUnlockedThisDeviceOnly` / `AfterFirstUnlockThisDeviceOnly`, so they are not
-  synced to iCloud.
+- The KeePassXC association is stored by the host app only, so it needs no cross-process Keychain
+  sharing. Signed builds use the data-protection Keychain with
+  `kSecAttrAccessibleWhenUnlockedThisDeviceOnly` / `AfterFirstUnlockThisDeviceOnly`, so it is not
+  synced to iCloud. The unsigned builds published via Homebrew fall back to the default Keychain
+  (an unsigned app cannot carry a `keychain-access-groups` entitlement without a provisioning
+  profile, and macOS 26 refuses to launch such an app with one).
 - Credentials are plaintext in process memory and on the local sockets while autofill runs; the
   sockets are local and owned by the user, and the KeePassXC leg is encrypted.
 

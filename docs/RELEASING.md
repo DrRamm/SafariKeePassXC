@@ -2,6 +2,12 @@
 
 Releases are fully automated by GitHub Actions. Nothing is built on a maintainer's machine.
 
+> **Unsigned channel.** The Apple Developer Program license for this project is currently
+> revoked, so releases are **not** signed with a Developer ID certificate and are **not**
+> notarized by Apple. Every artifact published here is ad-hoc signed and installed via
+> Homebrew. If the Developer Program license is ever restored, the signed/DMG flow in
+> `.github/workflows/release.yml` can be re-enabled by restoring its trigger.
+
 ## Continuous integration
 
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs on every pull request and on pushes
@@ -28,89 +34,62 @@ A red CI run should block merging — enable branch protection on `main` to enfo
    git push origin v1.2.5
    ```
 
-4. [`.github/workflows/release.yml`](../.github/workflows/release.yml) takes over:
+4. [`.github/workflows/release-unsigned.yml`](../.github/workflows/release-unsigned.yml) takes over:
    - runs the same checks as CI first and refuses to publish if they fail;
    - refuses to run unless the tag points to a commit on `main`;
    - fails immediately if the tag does not match the versions from step 1;
-   - imports the signing certificates into a temporary keychain;
-   - installs the two Developer ID provisioning profiles;
-   - archives the app in `Release` configuration (automatic signing) and exports it with
-     **Developer ID Application** signing using the explicit profiles (manual signing);
-   - verifies that the app and the embedded `.appex` carry a `Developer ID Application` authority;
-   - notarizes the app, staples the ticket, and checks it with `spctl`;
-   - builds `SafariKeePassXC-<version>.dmg` (app + `/Applications` shortcut), signs the DMG,
-     notarizes it, staples it, and validates it;
-   - writes `SafariKeePassXC-<version>.dmg.sha256`;
-   - publishes a GitHub Release with the DMG, the checksum and auto-generated release notes.
+   - builds the app (Release configuration, `ARCHS=arm64`, no signing) with
+     `CODE_SIGNING_ALLOWED=NO`;
+   - ad-hoc signs the embedded `.appex` and the app. The app itself has no entitlements (macOS 26
+     rejects an app with `keychain-access-groups` at launch time); the extension is ad-hoc signed
+     with the `SafariKeePassXC Extension.ad-hoc.entitlements` file — sandbox, network client and the
+     `network-outbound` exception for the `/private/tmp` bridge socket — matching the signed build's
+     effective entitlements minus the team prefix. It still needs "Allow unsigned extensions"
+     enabled in Safari (see the README install instructions);
+   - verifies the app with `codesign --verify --deep --strict`;
+   - packages `safarikeepassxc-<version>.zip` and writes `safarikeepassxc-<version>.zip.sha256`;
+   - publishes a GitHub Release with the zip, the checksum and auto-generated release notes.
 
-The tag and the release are the only source of truth: the DMG in a GitHub Release is exactly the
-artifact that CI signed and notarized.
+5. **Manually bump the Homebrew tap** (`DrRamm/homebrew-tap`): update `version` and `sha256` in
+   `Casks/safarikeepassxc.rb` to the new release, then push. The cask file is not updated
+   automatically so that an accidental bad release cannot silently move what `brew install --cask
+   safarikeepassxc` serves.
+
+The tag and the release are the only source of truth: the zip in a GitHub Release is exactly the
+artifact that CI built and ad-hoc signed.
 
 ## Required repository secrets
 
-Add these under **Settings → Secrets and variables → Actions** (or with `gh secret set`):
-
-| Secret | Content |
-|---|---|
-| `APPLE_DEVELOPER_ID_CERT_P12_BASE64` | Base64 of a `.p12` containing the **Developer ID Application** certificate and an **Apple Development** certificate, both with their private keys. |
-| `APPLE_DEVELOPER_ID_CERT_PASSWORD` | Password used when exporting the `.p12`. |
-| `APPLE_KEYCHAIN_PASSWORD` | Any random password for the temporary CI keychain. |
-| `APPLE_TEAM_ID` | Apple Developer Team ID that owns the app IDs. |
-| `APPLE_NOTARY_KEY_P8` | Contents of the App Store Connect API key (`.p8`). |
-| `APPLE_NOTARY_KEY_ID` | Key ID of that API key. |
-| `APPLE_NOTARY_ISSUER_ID` | Issuer ID of the App Store Connect API key. |
-| `APPLE_PROFILE_APP_BASE64` | Base64 of the **Developer ID** provisioning profile for `yauheni.tech.SafariKeePassXC`. |
-| `APPLE_PROFILE_EXTENSION_BASE64` | Base64 of the **Developer ID** provisioning profile for `yauheni.tech.SafariKeePassXC.Extension`. |
-
-How to create them:
-
-1. **Certificates** — in
-   [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/certificates)
-   create a *Developer ID Application* certificate (and make sure an *Apple Development* certificate
-   exists for the same team). Add both to your login keychain, select them **together** in Keychain
-   Access and export them as one `.p12` **with their private keys**. The archive step uses the
-   development identity, the export step re-signs with Developer ID. Encode the file for CI:
-
-   ```bash
-   base64 -i Signing.p12 | pbcopy   # paste into APPLE_DEVELOPER_ID_CERT_P12_BASE64
-   ```
-
-2. **App Store Connect API key** — in
-   [App Store Connect → Users and Access → Integrations](https://appstoreconnect.apple.com/access/integrations/api)
-   request API access if prompted, then create a key with the *Admin* role (needed so Xcode can
-   manage signing certificates and profiles). Download the `.p8` (it can only be downloaded once) and
-   copy the Key ID and Issuer ID.
-
-3. The App IDs `yauheni.tech.SafariKeePassXC` and
-   `yauheni.tech.SafariKeePassXC.Extension` must exist in that team. Create a **Developer ID**
-   provisioning profile for each of them (Profiles → + → Distribution → Developer ID, select the
-   App ID and the Developer ID Application certificate), name them
-   `SafariKeePassXC Developer ID` and `SafariKeePassXC Extension Developer ID`, download them and
-   add them as the two profile secrets above:
-
-   ```bash
-   base64 -i SafariKeePassXC_Developer_ID.provisionprofile | pbcopy
-   base64 -i SafariKeePassXC_Extension_Developer_ID.provisionprofile | pbcopy
-   ```
-
-The certificates and the API key are only used inside the release workflow; the temporary keychain
-and the API key file are deleted at the end of the run.
+None. The unsigned release flow does not use certificates, provisioning profiles, App Store Connect
+API keys or DMGs.
 
 ## Verifying a release
 
-Every release DMG is signed with a **Developer ID Application** certificate, notarized by Apple and
-stapled. You can verify a download yourself:
+Every release is ad-hoc signed and not notarized. You can verify a download yourself:
 
 ```bash
-# 1. Check the checksum published next to the DMG
-shasum -a 256 -c SafariKeePassXC-<version>.dmg.sha256
+# 1. Check the checksum published next to the zip
+shasum -a 256 -c safarikeepassxc-<version>.zip.sha256
 
-# 2. Check the signature and the notarization ticket
+# 2. Check the signature ("adhoc" is expected)
 codesign --verify --deep --strict --verbose=2 /Applications/SafariKeePassXC.app
-codesign -dv --verbose=4 /Applications/SafariKeePassXC.app     # Authority: Developer ID Application: …
-spctl -a -vvv -t exec /Applications/SafariKeePassXC.app        # accepted, source=Notarized Developer ID
+codesign -d --verbose=4 /Applications/SafariKeePassXC.app
+# expect: Signature=adhoc, no Team ID
 
-# 3. Check the DMG itself
-xcrun stapler validate SafariKeePassXC-<version>.dmg
-spctl -a -t open --context context:primary-signature -v SafariKeePassXC-<version>.dmg
+# 3. Check the app itself (signed apps launch fine; Gatekeeper only refuses the
+#    first launch after download — see the README install instructions)
+spctl -a -vvv -t exec /Applications/SafariKeePassXC.app
 ```
+
+After the first launch (macOS may ask you to allow the app):
+
+1. `xattr -dr com.apple.quarantine /Applications/SafariKeePassXC.app` (or System Settings →
+   Privacy & Security → Open Anyway) — macOS 15+ no longer lets right-click → Open bypass
+   Gatekeeper for unsigned apps;
+2. in Safari, enable the extension under Settings → Extensions;
+3. in Safari, enable **Allow unsigned extensions** (Settings → Developer, or Develop → Allow unsigned
+   extensions, with Touch ID) — without it Safari refuses to register the extension.
+
+The checksum and the ad-hoc signature are the only authenticity evidence; there is no Apple ticket.
+If you need a notarized build, restore the Apple Developer Program license and switch back to
+`.github/workflows/release.yml`.

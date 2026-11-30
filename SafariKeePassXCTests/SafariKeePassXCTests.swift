@@ -9,6 +9,17 @@ import Foundation
 import Darwin
 import Security
 
+// MARK: - BridgeSocket
+
+@Suite("BridgeSocket") struct BridgeSocketTests {
+
+    @Test func pathIsInTheSharedTempDirectory() {
+        let path = BridgeSocket.pathFromHostApp()
+        #expect(path.hasPrefix("/private/tmp/"))
+        #expect(path.hasSuffix(".\(getuid()).sock"))
+    }
+}
+
 // MARK: - UnixSocketConnection
 
 // Minimal POSIX echo listener so the test doesn't depend on KeePassXC being
@@ -351,7 +362,7 @@ private struct EchoListener {
     }
 }
 
-// MARK: - BridgeToken.verify
+// MARK: - AssociationStore (Keychain integration)
 
 // The data-protection keychain only works for a signed app that carries the
 // `keychain-access-groups` entitlement (and therefore a provisioning profile).
@@ -367,39 +378,6 @@ private let dataProtectionKeychainAvailable: Bool = {
         SecTaskCopyValueForEntitlement(task, name as CFString, nil) != nil
     }
 }()
-
-@Suite("BridgeToken.verify", .enabled(if: dataProtectionKeychainAvailable))
-struct BridgeTokenVerifyTests {
-
-    @Test func generatedTokenVerifiesItself() throws {
-        let token = try #require(BridgeToken.generate())
-        #expect(BridgeToken.verify(token))
-    }
-
-    @Test func flippedFirstByteIsRejected() throws {
-        var token = try #require(BridgeToken.generate())
-        token[0] ^= 0xFF
-        #expect(!BridgeToken.verify(token))
-    }
-
-    @Test func flippedLastByteIsRejected() throws {
-        var token = try #require(BridgeToken.generate())
-        token[token.count - 1] ^= 0x01
-        #expect(!BridgeToken.verify(token))
-    }
-
-    @Test func shorterDataIsRejected() throws {
-        _ = try #require(BridgeToken.generate())
-        #expect(!BridgeToken.verify(Data(repeating: 0, count: 16)))
-    }
-
-    @Test func emptyDataIsRejected() throws {
-        _ = try #require(BridgeToken.generate())
-        #expect(!BridgeToken.verify(Data()))
-    }
-}
-
-// MARK: - AssociationStore (Keychain integration)
 
 @Suite("AssociationStore", .serialized, .enabled(if: dataProtectionKeychainAvailable))
 struct AssociationStoreTests {
@@ -560,6 +538,37 @@ struct AssociationStoreTests {
         #expect(PasskeyRequest.base64URLByteCount("AQI") == 2)
         #expect(PasskeyRequest.base64URLByteCount("") == nil)
         #expect(PasskeyRequest.base64URLByteCount("not base64!") == nil)
+    }
+}
+
+// MARK: - KeePassXCClient: get-database-entries parsing
+
+@Suite("databaseEntries") struct DatabaseEntriesTests {
+
+    @Test func mapsTitleUrlAndUuid() {
+        let response: [String: Any] = [
+            "entries": [
+                ["title": "GitHub", "url": "https://github.com", "uuid": "abc"],
+                ["title": "Router", "url": "", "uuid": "def"],
+            ],
+        ]
+
+        #expect(KeePassXCClient.databaseEntries(from: response) == [
+            DatabaseEntry(name: "GitHub", url: "https://github.com", uuid: "abc"),
+            DatabaseEntry(name: "Router", url: "", uuid: "def"),
+        ])
+    }
+
+    @Test func missingFieldsBecomeEmptyStrings() {
+        let response: [String: Any] = ["entries": [["title": "Only title"]]]
+
+        #expect(KeePassXCClient.databaseEntries(from: response) == [
+            DatabaseEntry(name: "Only title", url: "", uuid: ""),
+        ])
+    }
+
+    @Test func missingEntriesArrayIsEmpty() {
+        #expect(KeePassXCClient.databaseEntries(from: [:]).isEmpty)
     }
 }
 

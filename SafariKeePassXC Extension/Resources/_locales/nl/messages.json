@@ -312,21 +312,57 @@
         "message": "Titel, gebruikersnaam of site"
     },
     "search_hint": {
-        "message": "Doorzoekt de aanmeldgegevens van deze site."
-    },
-    "search_in_keepassxc": {
-        "message": "Zoeken in KeePassXC"
-    },
-    "search_results": {
-        "message": "Gevonden: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "Doorzoekt deze site en je hele database."
     },
     "search_all": {
         "message": "Items voor deze site"
     },
     "search_empty": {
         "message": "Niets gevonden"
+    },
+    "search_all_entries": {
+        "message": "Alle items"
+    },
+    "search_database_denied": {
+        "message": "Zoeken in de hele database staat uit."
+    },
+    "search_entry_unavailable": {
+        "message": "Dit item heeft geen inlognaam of wachtwoord beschikbaar voor de browser."
+    },
+    "search_database_unsupported": {
+        "message": "Zoeken in de hele database is niet beschikbaar. Controleer of KeePassXC 2.8 of nieuwer draait."
+    },
+    "search_help_title": {
+        "message": "Zoeken in de hele database inschakelen"
+    },
+    "search_help_step_open": {
+        "message": "Open KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "Ga naar KeePassXC → Instellingen… → Browserintegratie."
+    },
+    "search_help_step_toggle": {
+        "message": "Schakel ‘Beperkte toegang tot alle items in verbonden databases toestaan’ in."
+    },
+    "search_help_step_check": {
+        "message": "Kom hier terug en tik op ‘Opnieuw controleren’."
+    },
+    "search_help_note": {
+        "message": "De extensie ziet titels en URL’s van items. Gebruikersnaam en wachtwoord worden nog steeds alleen opgevraagd voor het item dat je kiest."
+    },
+    "search_help_open": {
+        "message": "Hoe je dit inschakelt"
+    },
+    "search_help_check": {
+        "message": "Opnieuw controleren"
+    },
+    "search_help_close": {
+        "message": "Sluiten"
+    },
+    "search_help_still_off": {
+        "message": "Nog steeds uit. Schakel de instelling in KeePassXC in en probeer opnieuw."
+    },
+    "search_help_enabled": {
+        "message": "Zoeken in de hele database staat aan."
     }
 }

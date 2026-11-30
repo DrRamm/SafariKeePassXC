@@ -312,21 +312,57 @@
         "message": "Název, uživatelské jméno nebo web"
     },
     "search_hint": {
-        "message": "Prohledá přihlašovací údaje pro tento web."
-    },
-    "search_in_keepassxc": {
-        "message": "Hledat v KeePassXC"
-    },
-    "search_results": {
-        "message": "Nalezeno: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "Prohledává tento web a celou databázi."
     },
     "search_all": {
         "message": "Položky pro tento web"
     },
     "search_empty": {
         "message": "Nic nenalezeno"
+    },
+    "search_all_entries": {
+        "message": "Všechny položky"
+    },
+    "search_database_denied": {
+        "message": "Prohledávání celé databáze je vypnuté."
+    },
+    "search_entry_unavailable": {
+        "message": "Tato položka nemá pro prohlížeč dostupné přihlašovací jméno ani heslo."
+    },
+    "search_database_unsupported": {
+        "message": "Prohledávání celé databáze není dostupné. Ujistěte se, že běží KeePassXC 2.8 nebo novější."
+    },
+    "search_help_title": {
+        "message": "Zapnout prohledávání celé databáze"
+    },
+    "search_help_step_open": {
+        "message": "Otevřete KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "Přejděte do KeePassXC → Nastavení… → Integrace prohlížeče."
+    },
+    "search_help_step_toggle": {
+        "message": "Zapněte „Povolit omezený přístup ke všem položkám v připojených databázích“."
+    },
+    "search_help_step_check": {
+        "message": "Vraťte se sem a klepněte na „Zkontrolovat znovu“."
+    },
+    "search_help_note": {
+        "message": "Rozšíření uvidí názvy a URL položek. Uživatelské jméno a heslo se stále vyžadují pouze pro vybranou položku."
+    },
+    "search_help_open": {
+        "message": "Jak zapnout"
+    },
+    "search_help_check": {
+        "message": "Zkontrolovat znovu"
+    },
+    "search_help_close": {
+        "message": "Zavřít"
+    },
+    "search_help_still_off": {
+        "message": "Stále vypnuto. Zapněte nastavení v KeePassXC a zkuste to znovu."
+    },
+    "search_help_enabled": {
+        "message": "Prohledávání celé databáze je zapnuté."
     }
 }

@@ -9,9 +9,13 @@ Please don't open a public issue for security vulnerabilities — see [SECURITY.
 ## Development setup
 
 1. Open `SafariKeePassXC.xcodeproj` in Xcode.
-2. Select your own Development Team in the signing settings for both the `SafariKeePassXC` and
-   `SafariKeePassXC Extension` targets. This is required for local code signing and only affects your
-   local build.
+2. With an Apple Developer Program license: select your own Development Team in the signing
+   settings for both the `SafariKeePassXC` and `SafariKeePassXC Extension` targets. This is required
+   for local code signing and only affects your local build.
+   Without a license (or while the license is revoked): the targets already carry no signing
+   overrides, so just build with signing allowed to fall back to ad-hoc signing — and in Safari
+   enable **Allow unsigned extensions** (Settings → Developer, or Develop menu, with Touch ID) so
+   the extension registers. See the README install instructions.
 3. Build and run the `SafariKeePassXC` scheme, then enable the extension in Safari under
    **Settings → Extensions**.
 

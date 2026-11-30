@@ -312,21 +312,57 @@
         "message": "Sarlavha, foydalanuvchi nomi yoki sayt"
     },
     "search_hint": {
-        "message": "Bu sayt loginlarini qidiradi."
-    },
-    "search_in_keepassxc": {
-        "message": "KeePassXC’da qidirish"
-    },
-    "search_results": {
-        "message": "Topildi: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "Bu sayt va butun maʼlumotlar bazangizda qidiradi."
     },
     "search_all": {
         "message": "Bu sayt uchun yozuvlar"
     },
     "search_empty": {
         "message": "Hech narsa topilmadi"
+    },
+    "search_all_entries": {
+        "message": "Barcha yozuvlar"
+    },
+    "search_database_denied": {
+        "message": "Butun maʼlumotlar bazasida qidirish o‘chirilgan."
+    },
+    "search_entry_unavailable": {
+        "message": "Bu yozuvda brauzer uchun login yoki parol mavjud emas."
+    },
+    "search_database_unsupported": {
+        "message": "Butun maʼlumotlar bazasida qidirish mavjud emas. KeePassXC 2.8 yoki yangiroq ishlayotganiga ishonch hosil qiling."
+    },
+    "search_help_title": {
+        "message": "Butun maʼlumotlar bazasida qidirishni yoqish"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC ni oching."
+    },
+    "search_help_step_settings": {
+        "message": "KeePassXC → Sozlamalar… → Brauzer integratsiyasiga o‘ting."
+    },
+    "search_help_step_toggle": {
+        "message": "«Ulangan maʼlumotlar bazalaridagi barcha yozuvlarga cheklangan ruxsat berish»ni yoqing."
+    },
+    "search_help_step_check": {
+        "message": "Bu yerga qaytib, «Qayta tekshirish»ni bosing."
+    },
+    "search_help_note": {
+        "message": "Kengaytma yozuvlarning sarlavhalari va URL manzillarini ko‘radi. Login va parol baribir faqat siz tanlagan yozuv uchun so‘raladi."
+    },
+    "search_help_open": {
+        "message": "Qanday yoqish"
+    },
+    "search_help_check": {
+        "message": "Qayta tekshirish"
+    },
+    "search_help_close": {
+        "message": "Yopish"
+    },
+    "search_help_still_off": {
+        "message": "Hali o‘chirilgan. KeePassXC da sozlamani yoqing va qayta urinib ko‘ring."
+    },
+    "search_help_enabled": {
+        "message": "Butun maʼlumotlar bazasida qidirish yoqilgan."
     }
 }

@@ -334,23 +334,57 @@
         "message": "כותרת, שם משתמש או אתר"
     },
     "search_hint": {
-        "message": "מחפש פרטי התחברות עבור אתר זה."
-    },
-    "search_in_keepassxc": {
-        "message": "חיפוש ב-KeePassXC"
-    },
-    "search_results": {
-        "message": "נמצאו: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
+        "message": "מחפש באתר הזה ובכל מסד הנתונים."
     },
     "search_all": {
         "message": "רשומות עבור אתר זה"
     },
     "search_empty": {
         "message": "לא נמצא דבר"
+    },
+    "search_all_entries": {
+        "message": "כל הרשומות"
+    },
+    "search_database_denied": {
+        "message": "החיפוש בכל מסד הנתונים כבוי."
+    },
+    "search_entry_unavailable": {
+        "message": "לרשומה הזו אין שם משתמש או סיסמה הזמינים לדפדפן."
+    },
+    "search_database_unsupported": {
+        "message": "חיפוש בכל מסד הנתונים אינו זמין. ודאו ש‑KeePassXC 2.8 ואילך פועל."
+    },
+    "search_help_title": {
+        "message": "הפעלת חיפוש בכל מסד הנתונים"
+    },
+    "search_help_step_open": {
+        "message": "פתחו את KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "עברו אל KeePassXC ← הגדרות… ← שילוב דפדפן."
+    },
+    "search_help_step_toggle": {
+        "message": "הפעילו את «אפשר גישה מוגבלת לכל הרשומות במסדי נתונים מחוברים»."
+    },
+    "search_help_step_check": {
+        "message": "חזרו לכאן והקישו על «בדוק שוב»."
+    },
+    "search_help_note": {
+        "message": "התוסף יראה כותרות וכתובות URL של רשומות. שם משתמש וסיסמה עדיין נדרשים רק עבור הרשומה שתבחרו."
+    },
+    "search_help_open": {
+        "message": "איך מפעילים"
+    },
+    "search_help_check": {
+        "message": "בדוק שוב"
+    },
+    "search_help_close": {
+        "message": "סגור"
+    },
+    "search_help_still_off": {
+        "message": "עדיין כבוי. הפעילו את ההגדרה ב‑KeePassXC ונסו שוב."
+    },
+    "search_help_enabled": {
+        "message": "החיפוש בכל מסד הנתונים פעיל."
     }
 }

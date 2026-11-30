@@ -312,21 +312,57 @@
         "message": "शीर्षक, वापरकर्तानाव किंवा साइट"
     },
     "search_hint": {
-        "message": "या साइटची लॉगिन शोधते."
-    },
-    "search_in_keepassxc": {
-        "message": "KeePassXC मध्ये शोधा"
-    },
-    "search_results": {
-        "message": "सापडले: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "हे साइट आणि तुमच्या संपूर्ण डेटाबेसमध्ये शोधते."
     },
     "search_all": {
         "message": "या साइटसाठी नोंदी"
     },
     "search_empty": {
         "message": "काहीही सापडले नाही"
+    },
+    "search_all_entries": {
+        "message": "सर्व नोंदी"
+    },
+    "search_database_denied": {
+        "message": "संपूर्ण डेटाबेसमधील शोध बंद आहे."
+    },
+    "search_entry_unavailable": {
+        "message": "या नोंदीमध्ये ब्राउझरसाठी लॉगिन किंवा पासवर्ड उपलब्ध नाही."
+    },
+    "search_database_unsupported": {
+        "message": "संपूर्ण डेटाबेसमध्ये शोध उपलब्ध नाही. KeePassXC 2.8 किंवा नवीन चालू असल्याची खात्री करा."
+    },
+    "search_help_title": {
+        "message": "संपूर्ण डेटाबेसमध्ये शोध सक्षम करा"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC उघडा."
+    },
+    "search_help_step_settings": {
+        "message": "KeePassXC → सेटिंग्ज… → ब्राउझर एकत्रीकरण वर जा."
+    },
+    "search_help_step_toggle": {
+        "message": "«कनेक्ट केलेल्या डेटाबेसमधील सर्व नोंदींमध्ये मर्यादित प्रवेशास परवानगी द्या» सुरू करा."
+    },
+    "search_help_step_check": {
+        "message": "येथे परत या आणि «पुन्हा तपासा» दाबा."
+    },
+    "search_help_note": {
+        "message": "विस्ताराला नोंदींची शीर्षके आणि URL दिसतील. वापरकर्तानाव आणि पासवर्ड अजूनही फक्त तुम्ही निवडलेल्या नोंदीसाठी मागितले जातील."
+    },
+    "search_help_open": {
+        "message": "कसे सक्षम करावे"
+    },
+    "search_help_check": {
+        "message": "पुन्हा तपासा"
+    },
+    "search_help_close": {
+        "message": "बंद करा"
+    },
+    "search_help_still_off": {
+        "message": "अजूनही बंद आहे. KeePassXC मध्ये सेटिंग सक्षम करा आणि पुन्हा प्रयत्न करा."
+    },
+    "search_help_enabled": {
+        "message": "संपूर्ण डेटाबेसमधील शोध सुरू आहे."
     }
 }

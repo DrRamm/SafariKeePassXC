@@ -334,23 +334,57 @@
         "message": "제목, 사용자 이름 또는 사이트"
     },
     "search_hint": {
-        "message": "이 사이트의 로그인을 검색합니다."
-    },
-    "search_in_keepassxc": {
-        "message": "KeePassXC에서 검색"
-    },
-    "search_results": {
-        "message": "찾음: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
+        "message": "이 사이트와 전체 데이터베이스에서 검색합니다."
     },
     "search_all": {
         "message": "이 사이트의 항목"
     },
     "search_empty": {
         "message": "찾은 항목 없음"
+    },
+    "search_all_entries": {
+        "message": "모든 항목"
+    },
+    "search_database_denied": {
+        "message": "전체 데이터베이스 검색이 꺼져 있습니다."
+    },
+    "search_entry_unavailable": {
+        "message": "이 항목에는 브라우저에서 사용할 수 있는 로그인 또는 비밀번호가 없습니다."
+    },
+    "search_database_unsupported": {
+        "message": "전체 데이터베이스 검색을 사용할 수 없습니다. KeePassXC 2.8 이상이 실행 중인지 확인하세요."
+    },
+    "search_help_title": {
+        "message": "전체 데이터베이스 검색 사용"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC를 엽니다."
+    },
+    "search_help_step_settings": {
+        "message": "KeePassXC → 설정… → 브라우저 통합으로 이동합니다."
+    },
+    "search_help_step_toggle": {
+        "message": "«연결된 데이터베이스의 모든 항목에 대한 제한적 액세스 허용»을 켭니다."
+    },
+    "search_help_step_check": {
+        "message": "여기로 돌아와 «다시 확인»을 누릅니다."
+    },
+    "search_help_note": {
+        "message": "확장 프로그램은 항목의 제목과 URL만 볼 수 있습니다. 사용자 이름과 비밀번호는 선택한 항목에 대해서만 요청됩니다."
+    },
+    "search_help_open": {
+        "message": "사용하는 방법"
+    },
+    "search_help_check": {
+        "message": "다시 확인"
+    },
+    "search_help_close": {
+        "message": "닫기"
+    },
+    "search_help_still_off": {
+        "message": "아직 꺼져 있습니다. KeePassXC에서 설정을 켜고 다시 시도하세요."
+    },
+    "search_help_enabled": {
+        "message": "전체 데이터베이스 검색이 켜져 있습니다."
     }
 }

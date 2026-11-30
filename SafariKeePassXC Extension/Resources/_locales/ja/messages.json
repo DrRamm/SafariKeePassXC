@@ -334,23 +334,57 @@
         "message": "タイトル、ユーザー名、サイト"
     },
     "search_hint": {
-        "message": "このサイトのログインを検索します。"
-    },
-    "search_in_keepassxc": {
-        "message": "KeePassXC で検索"
-    },
-    "search_results": {
-        "message": "見つかった件数: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
+        "message": "このサイトとデータベース全体を検索します。"
     },
     "search_all": {
         "message": "このサイトのエントリ"
     },
     "search_empty": {
         "message": "見つかりません"
+    },
+    "search_all_entries": {
+        "message": "すべてのエントリ"
+    },
+    "search_database_denied": {
+        "message": "データベース全体の検索はオフです。"
+    },
+    "search_entry_unavailable": {
+        "message": "このエントリにはブラウザで利用できるユーザー名またはパスワードがありません。"
+    },
+    "search_database_unsupported": {
+        "message": "データベース全体の検索は利用できません。KeePassXC 2.8 以降が実行されていることを確認してください。"
+    },
+    "search_help_title": {
+        "message": "データベース全体の検索を有効にする"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC を開きます。"
+    },
+    "search_help_step_settings": {
+        "message": "KeePassXC → 設定… → ブラウザ連携に進みます。"
+    },
+    "search_help_step_toggle": {
+        "message": "「接続されたデータベースのすべてのエントリへの限定的なアクセスを許可する」をオンにします。"
+    },
+    "search_help_step_check": {
+        "message": "ここに戻り、「再確認」をタップします。"
+    },
+    "search_help_note": {
+        "message": "拡張機能にはエントリのタイトルと URL のみが見えます。ユーザー名とパスワードは、選択したエントリに対してのみ要求されます。"
+    },
+    "search_help_open": {
+        "message": "有効にする方法"
+    },
+    "search_help_check": {
+        "message": "再確認"
+    },
+    "search_help_close": {
+        "message": "閉じる"
+    },
+    "search_help_still_off": {
+        "message": "まだオフです。KeePassXC で設定を有効にして再試行してください。"
+    },
+    "search_help_enabled": {
+        "message": "データベース全体の検索がオンになりました。"
     }
 }

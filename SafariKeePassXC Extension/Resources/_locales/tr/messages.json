@@ -334,23 +334,57 @@
         "message": "Başlık, kullanıcı adı veya site"
     },
     "search_hint": {
-        "message": "Bu site için oturum açma bilgilerinde arama yapar."
-    },
-    "search_in_keepassxc": {
-        "message": "KeePassXC'de ara"
-    },
-    "search_results": {
-        "message": "Bulunan: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
+        "message": "Bu siteyi ve tüm veritabanınızı arar."
     },
     "search_all": {
         "message": "Bu site için kayıtlar"
     },
     "search_empty": {
         "message": "Hiçbir şey bulunamadı"
+    },
+    "search_all_entries": {
+        "message": "Tüm girişler"
+    },
+    "search_database_denied": {
+        "message": "Tüm veritabanında arama kapalı."
+    },
+    "search_entry_unavailable": {
+        "message": "Bu girişte tarayıcı için kullanılabilir bir kullanıcı adı veya parola yok."
+    },
+    "search_database_unsupported": {
+        "message": "Tüm veritabanında arama kullanılamıyor. KeePassXC 2.8 veya üzerinin çalıştığından emin olun."
+    },
+    "search_help_title": {
+        "message": "Tüm veritabanında aramayı etkinleştirin"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC’yi açın."
+    },
+    "search_help_step_settings": {
+        "message": "KeePassXC → Ayarlar… → Tarayıcı Entegrasyonu bölümüne gidin."
+    },
+    "search_help_step_toggle": {
+        "message": "«Bağlı veritabanlarındaki tüm girişlere sınırlı erişime izin ver» seçeneğini açın."
+    },
+    "search_help_step_check": {
+        "message": "Buraya dönün ve «Tekrar kontrol et» düğmesine dokunun."
+    },
+    "search_help_note": {
+        "message": "Uzantı girişlerin başlıklarını ve URL’lerini görür. Kullanıcı adı ve parola yalnızca seçtiğiniz giriş için istenir."
+    },
+    "search_help_open": {
+        "message": "Nasıl etkinleştirilir"
+    },
+    "search_help_check": {
+        "message": "Tekrar kontrol et"
+    },
+    "search_help_close": {
+        "message": "Kapat"
+    },
+    "search_help_still_off": {
+        "message": "Hâlâ kapalı. KeePassXC’de ayarı etkinleştirin ve tekrar deneyin."
+    },
+    "search_help_enabled": {
+        "message": "Tüm veritabanında arama açık."
     }
 }

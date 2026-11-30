@@ -24,8 +24,11 @@ nonisolated struct AssociationStore {
             return association
         }
         guard let legacy = read(dataProtection: false) else { return nil }
-        guard (try? save(legacy)) != nil else { return legacy }
-        deleteLegacy()
+        // Move the default-Keychain item to the data-protection keychain when
+        // this build supports it; unsigned builds keep using the default one.
+        if (try? saveToDataProtection(legacy)) != nil {
+            deleteLegacy()
+        }
         return legacy
     }
 
@@ -59,21 +62,47 @@ nonisolated struct AssociationStore {
     }
 
     func save(_ association: Association) throws {
-        let data = try JSONEncoder().encode(association)
         deleteDataProtectionItem()
-        let attributes: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: Self.service,
-            kSecAttrAccount as String: Self.account,
-            kSecValueData as String: data,
-            kSecUseDataProtectionKeychain as String: true,
-            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
-        ]
-        let status = SecItemAdd(attributes as CFDictionary, nil)
+        deleteLegacy()
+
+        if add(association, dataProtection: true) == errSecSuccess {
+            return
+        }
+
+        // An unsigned/ad-hoc build cannot use the data-protection keychain
+        // (it needs a keychain-access-groups entitlement), so fall back to the
+        // default Keychain. The item stays on this Mac either way.
+        let status = add(association, dataProtection: false)
         guard status == errSecSuccess else {
             throw NSError(domain: NSOSStatusErrorDomain, code: Int(status),
                           userInfo: [NSLocalizedDescriptionKey: "keychain_save_failed"])
         }
+    }
+
+    private func saveToDataProtection(_ association: Association) throws {
+        deleteDataProtectionItem()
+        let status = add(association, dataProtection: true)
+        guard status == errSecSuccess else {
+            throw NSError(domain: NSOSStatusErrorDomain, code: Int(status),
+                          userInfo: [NSLocalizedDescriptionKey: "keychain_save_failed"])
+        }
+    }
+
+    private func add(_ association: Association, dataProtection: Bool) -> OSStatus {
+        guard let data = try? JSONEncoder().encode(association) else {
+            return errSecParam
+        }
+        var attributes: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: Self.service,
+            kSecAttrAccount as String: Self.account,
+            kSecValueData as String: data,
+            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
+        ]
+        if dataProtection {
+            attributes[kSecUseDataProtectionKeychain as String] = true
+        }
+        return SecItemAdd(attributes as CFDictionary, nil)
     }
 
     func clear() {

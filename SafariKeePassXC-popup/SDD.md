@@ -74,9 +74,9 @@ KeePassXCClient.swift ──encrypted KeePassXC-Browser protocol──▶ KeePas
 
 ### 3.4 KeePassXC-Browser protocol capabilities (relevant subset)
 
-Supported: `change-public-keys`, `associate`, `test-associate`, `get-logins` (URL match), `get-totp`, `get-database-groups`, `get-databasehash`, `generate-password` (no parameters), `set-login`, `lock-database`, `create-new-group`, passkeys actions, `database-locked` / `database-unlocked` signals.
+Supported: `change-public-keys`, `associate`, `test-associate`, `get-logins` (URL match), `get-totp`, `get-database-groups`, `get-database-entries` (KeePassXC 2.8+, title/URL/UUID only), `get-databasehash`, `generate-password` (no parameters), `set-login`, `lock-database`, `create-new-group`, passkeys actions, `database-locked` / `database-unlocked` signals.
 
-**Not supported: any "list all entries" or "search" action.** The protocol only returns entries matching a URL. This directly constrains the design's search screen (see §7.1).
+**No free-text search action.** `get-database-entries` lists titles/URLs/UUIDs (when the user enables it); usernames and passwords still require `get-logins` by URL or UUID (see §7.1).
 
 ### 3.5 Build and tests
 
@@ -219,10 +219,13 @@ Section labels in the design: "Saving", "Autofill", "Connection".
 ### 5.6 Search
 
 - Input with placeholder "Title, username or site", clear button, autofocus.
-- Results list: same row component as home, subtitle `login · group`.
+- Results list: same row component as home. Page rows use the `login · group` subtitle; whole-database rows use the entry URL and have no TOTP chip.
 - Empty result text: "Nothing found".
-- **Scope: entries for the active page** (see §7.1). Label changes from "All entries" to "Entries for this site"; screen title "Search vault".
-- **"Search in KeePassXC" button** below the field: sends `request-autotype` with the query (or the page domain when empty), closes the popup, and lets KeePassXC search the whole database in its own window.
+- **Two scopes.** An empty query lists the logins for the active page (label "Entries for this site"). A non-empty query shows page matches first ("For this site"), then matches from the whole database ("All entries"), de-duplicated by UUID.
+- **Whole-database search** uses `get-database-entries` (KeePassXC 2.8+), which returns title, URL and UUID only. Clicking such a row resolves the full entry with `get-logins` and `keepassxc://by-uuid/<uuid>`, then fills it. KeePassXC may show its own access confirmation.
+- When KeePassXC refuses the listing, an inline "Whole-database search is off" hint appears with a "How to enable" button. It opens a modal (`<dialog>`) with numbered steps (open KeePassXC → Settings… → Browser Integration → enable "Allow limited access to all entries in connected databases"), a short security note, and "Check again", which re-runs `get-database-entries`. The modal opens once per popup session on the first denial; the button reopens it.
+- Any other failure (older KeePassXC, a dropped connection) shows a separate "unavailable" hint. Page-scoped search keeps working in both cases.
+- No auto-type and no macOS accessibility/screen-recording permission.
 
 ### 5.7 TOTP chip
 
@@ -268,7 +271,7 @@ Section labels in the design: "Saving", "Autofill", "Connection".
 
 ### 6.4 New bridge actions
 
-- `request-autotype` — added. Forwards the search query to KeePassXC's global auto-type search (`request-autotype`, protocol 2.7.0+). This is the only way to search the whole database; the results are shown by KeePassXC, not in the popup.
+- `get-database-entries` — added. Lists every entry as title/URL/UUID (KeePassXC 2.8+, gated by "Allow limited access to all entries in connected databases"). Powers the in-popup whole-database search.
 - `get-totp` — protocol-supported; a possible follow-up for refreshing a single TOTP without re-fetching all entries.
 - `search-logins` — **not possible**: no such action exists in the KeePassXC-Browser protocol.
 
@@ -278,11 +281,11 @@ Section labels in the design: "Saving", "Autofill", "Connection".
 
 ### 7.1 Full-database search — protocol limitation
 
-The design's search screen filters `allLogins` (all mock entries). The KeePassXC-Browser protocol only returns entries matching a URL (`get-logins`); there is no list-all or search action. Even the official KeePassXC-Browser extension searches the database in the KeePassXC app, not in its popup.
+The design's search screen filters `allLogins` (all mock entries). `get-logins` only returns entries matching a URL; the whole-database listing arrived with `get-database-entries` in KeePassXC 2.8.0.
 
-**Options:** (a) scope search to entries for the active page — feasible today, no protocol change; (b) implement full search — requires a protocol capability that does not exist, i.e. changes in KeePassXC itself; (c) forward the query to KeePassXC's global auto-type search (`request-autotype`) — a real full-database search, but the results are shown by KeePassXC.
+**Options:** (a) scope search to entries for the active page; (b) use `get-database-entries` for a real in-popup search; (c) forward the query to KeePassXC's global auto-type search (`request-autotype`), which needs macOS accessibility permissions.
 
-**Decision:** (a) for the in-popup list plus (c) for the whole database, via the "Search in KeePassXC" button. The UI hint documents the page scope.
+**Decision:** (a) for an empty query, (b) for a non-empty one. Auto-type is no longer used: it required accessibility/screen-recording permissions and showed results outside the popup. `get-database-entries` only exposes title/URL/UUID, so usernames and groups are not searchable from the database list.
 
 ### 7.2 "Create" login flow
 
@@ -389,11 +392,16 @@ Keys that become unused with the new popup (keep only if another surface still u
 | `generator_strength_weak` / `_medium` / `_strong` / `_very_strong` | Weak / Medium / Strong / Very strong |
 | `generator_keepassxc` | KeePassXC password |
 | `search_placeholder` | Title, username or site |
-| `search_hint` | Searches logins for this site. |
-| `search_in_keepassxc` | Search in KeePassXC |
-| `search_results` | Found: $COUNT$ |
+| `search_hint` | Searches this site and your whole database. |
 | `search_all` | Entries for this site |
+| `search_all_entries` | All entries |
 | `search_empty` | Nothing found |
+| `search_database_denied` | Whole-database search is off. |
+| `search_database_unsupported` | Whole-database search is unavailable. |
+| `search_entry_unavailable` | This entry has no login or password available for the browser. |
+| `search_help_title` / `search_help_step_*` / `search_help_note` | Setup modal copy |
+| `search_help_open` / `search_help_check` / `search_help_close` | Setup modal buttons |
+| `search_help_still_off` / `search_help_enabled` | Setup modal result toasts |
 
 German translations required for the same keys. Placeholders use the `$NAME$` convention already used in `messages.json`.
 
@@ -412,8 +420,8 @@ German translations required for the same keys. Placeholders use the `$NAME$` co
 | `.../Resources/_locales/de/messages.json` | **Update** | New keys |
 | `.../Resources/content.js` | **Update** | Gate `attemptAutofill` / `attemptTotpFill` on `autofillOnLoad`; skip the save banner when `queue-save` returns `skipped` |
 | `.../Resources/background.js` | **Update** | Gate `queue-save` on `savePromptEnabled` |
-| `SafariKeePassXC/KeePassXC/KeePassXCClient.swift` | **Update** | Add `requestAutotype(search:)` |
-| `SafariKeePassXC/KeePassXC/BridgeServer.swift` | **Update** | Add the `request-autotype` action |
+| `SafariKeePassXC/KeePassXC/KeePassXCClient.swift` | **Update** | Add `databaseEntries()` |
+| `SafariKeePassXC/KeePassXC/BridgeServer.swift` | **Update** | Add the `get-database-entries` action |
 | `tests/fixtures/*.json` | **Add** | Restored passkey fixtures (moved out of the deleted `specs/` tree) |
 | `tests/popup-password.test.mjs`, `tests/popup-search.test.mjs` | **Add** | Unit tests for the new pure modules |
 | `tests/passkeys-page.test.mjs` | **Update** | Fixture path `tests/fixtures/…` |
@@ -492,12 +500,12 @@ Implemented in the extension:
 - Error states: offline (Retry), locked (Unlock in KeePassXC), unpaired (Pair).
 - Settings: save group, "Offer to save passwords", "Passkeys via KeePassXC" (with the existing version/connection/page diagnostics), "Autofill on page load", connection row, Reconnect, version footer.
 - Generator: client-side generation, strength meter, length slider 8–64, character-set toggles, passphrase mode, regenerate, copy.
-- Search: page-scoped filter with group subtitle and result count, plus a "Search in KeePassXC" button that opens KeePassXC's global search for the whole database.
+- Search: page-scoped filter for an empty query, plus whole-database matches from `get-database-entries` for a non-empty one.
 - i18n: ~60 new keys in `en` and `de`; existing passkey label/hint updated to the design wording.
 - Settings gating: `autofillOnLoad` gates autofill and TOTP autofill in `content.js`; `savePromptEnabled` gates the save banner in `background.js`.
 - Tests: `popup-password` and `popup-search` unit tests; the passkey fixtures were restored under `tests/fixtures/` and `passkeys-page` is green again.
 
-Deferred (documented above): the "Create" login flow (§7.2), paste-into-page (§5.5), the KeePassXC generator button (§7.8), and full-database search (§7.1).
+Deferred (documented above): the "Create" login flow (§7.2), paste-into-page (§5.5), and the KeePassXC generator button (§7.8).
 
 ---
 

@@ -334,23 +334,57 @@
         "message": "ชื่อเรื่อง ชื่อผู้ใช้ หรือไซต์"
     },
     "search_hint": {
-        "message": "ค้นหาข้อมูลเข้าสู่ระบบสำหรับไซต์นี้"
-    },
-    "search_in_keepassxc": {
-        "message": "ค้นหาใน KeePassXC"
-    },
-    "search_results": {
-        "message": "พบ: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
+        "message": "ค้นหาในไซต์นี้และฐานข้อมูลทั้งหมดของคุณ"
     },
     "search_all": {
         "message": "รายการสำหรับไซต์นี้"
     },
     "search_empty": {
         "message": "ไม่พบสิ่งใด"
+    },
+    "search_all_entries": {
+        "message": "รายการทั้งหมด"
+    },
+    "search_database_denied": {
+        "message": "การค้นหาทั้งฐานข้อมูลปิดอยู่"
+    },
+    "search_entry_unavailable": {
+        "message": "รายการนี้ไม่มีชื่อผู้ใช้หรือรหัสผ่านสำหรับเบราว์เซอร์"
+    },
+    "search_database_unsupported": {
+        "message": "การค้นหาทั้งฐานข้อมูลไม่พร้อมใช้งาน โปรดตรวจสอบว่ากำลังเรียกใช้ KeePassXC 2.8 หรือใหม่กว่า"
+    },
+    "search_help_title": {
+        "message": "เปิดการค้นหาทั้งฐานข้อมูล"
+    },
+    "search_help_step_open": {
+        "message": "เปิด KeePassXC"
+    },
+    "search_help_step_settings": {
+        "message": "ไปที่ KeePassXC → การตั้งค่า… → การเชื่อมต่อเบราว์เซอร์"
+    },
+    "search_help_step_toggle": {
+        "message": "เปิด «อนุญาตการเข้าถึงรายการทั้งหมดในฐานข้อมูลที่เชื่อมต่อแบบจำกัด»"
+    },
+    "search_help_step_check": {
+        "message": "กลับมาที่นี่แล้วแตะ «ตรวจสอบอีกครั้ง»"
+    },
+    "search_help_note": {
+        "message": "ส่วนขยายจะเห็นชื่อและ URL ของรายการ ชื่อผู้ใช้และรหัสผ่านยังคงถูกขอเฉพาะรายการที่คุณเลือก"
+    },
+    "search_help_open": {
+        "message": "วิธีเปิด"
+    },
+    "search_help_check": {
+        "message": "ตรวจสอบอีกครั้ง"
+    },
+    "search_help_close": {
+        "message": "ปิด"
+    },
+    "search_help_still_off": {
+        "message": "ยังปิดอยู่ โปรดเปิดการตั้งค่าใน KeePassXC แล้วลองอีกครั้ง"
+    },
+    "search_help_enabled": {
+        "message": "การค้นหาทั้งฐานข้อมูลเปิดอยู่"
     }
 }

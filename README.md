@@ -37,18 +37,35 @@ passkeys and generate passwords — all backed by the local vault you already ha
 
 ## Install
 
-1. **Download and install the app.** Get the latest `SafariKeePassXC-<version>.dmg` from
-   [GitHub Releases](https://github.com/DrRamm/SafariKeePassXC/releases), open it, drag
-   **SafariKeePassXC** to **Applications**, and launch it once. macOS verifies the signature and the
-   notarization ticket.
-2. **Open Safari** and go to **Safari → Settings → Extensions**.
-3. **Enable SafariKeePassXC** in the list of extensions.
-4. **Grant the access the extension needs** in its settings:
+1. **Install the app from the tap.** With [Homebrew](https://brew.sh):
+
+   ```bash
+   brew tap drramm/tap
+   brew install --cask safarikeepassxc
+   ```
+
+   The app is not signed with an Apple Developer ID (the Developer Program license is currently
+   revoked), so the first download is blocked by Gatekeeper. After the first launch — or right
+   after it opens once — remove the quarantine flag and allow it in **System Settings → Privacy &
+   Security → Open Anyway**:
+
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/SafariKeePassXC.app
+   ```
+
+   macOS 15+ no longer lets right-click → Open bypass Gatekeeper for an unsigned app.
+2. **Tell Safari to load the unsigned extension.** In Safari go to **Settings → Developer**
+   (or the **Develop** menu → **Allow unsigned extensions**) and turn on **Allow unsigned
+   extensions**, confirming the Touch ID prompt. Without it Safari refuses to register the
+   extension — it will never appear in the list of extensions.
+3. **Open Safari** and go to **Safari → Settings → Extensions**.
+4. **Enable SafariKeePassXC** in the list of extensions.
+5. **Grant the access the extension needs** in its settings:
    - allow it in **all windows** — turn on **Allow in Private Browsing** if you use private browsing;
    - allow it on **all websites** so it can autofill logins everywhere.
-5. **Restart Safari** — quit it completely and open it again, so the extension and its content
+6. **Restart Safari** — quit it completely and open it again, so the extension and its content
    scripts are loaded.
-6. **Pair the extension with KeePassXC.** Open the popup from the Safari toolbar on any website,
+7. **Pair the extension with KeePassXC.** Open the popup from the Safari toolbar on any website,
    click **Pair**, and confirm the request in the KeePassXC window. The popup shows **Connected**
    when the pairing succeeded.
 
@@ -105,8 +122,8 @@ Suffix List, and the page-world shim only runs on HTTPS.
 
 **Search**
 
-Filter the logins for the current page, or hand the query to KeePassXC's own search and auto-type
-window.
+Filter the logins for the current page, or search your whole KeePassXC database right in the popup
+(KeePassXC 2.8+).
 
 </td>
 </tr>
@@ -153,7 +170,7 @@ Safari Extension (sandboxed)  <--Unix socket-->  Host App (BridgeServer)  <--Uni
 ```
 
 The host app is the only component that talks to KeePassXC. The extension reaches it through
-`nativeMessaging` and a token-authenticated local socket.
+`nativeMessaging` and a local socket whose peer is authenticated by its code signature.
 
 ## Security
 
@@ -165,15 +182,16 @@ caveats and the supply chain — lives in [SECURITY.md](SECURITY.md).
   passkeys are read from KeePassXC over a local Unix socket and are never uploaded anywhere.
 - **Only KeePassXC can decrypt the traffic.** The host app speaks the KeePassXC-Browser protocol:
   X25519 key exchange plus `crypto_box` (XSalsa20-Poly1305) authenticated encryption.
-- **Only the real extension can use the bridge.** The host app generates a fresh random 32-byte
-  token on every launch, stores it in the shared Keychain access group, and rejects any connection
-  that does not present it (compared in constant time).
-- **The extension is sandboxed.** It cannot open files, spawn processes or reach the network. Its
-  only way out is `nativeMessaging` to the containing app.
+- **Only the real extension can use the bridge.** The host app verifies the connecting process's
+  code signature (bundle identifier and cdhash of the embedded `.appex`) and rejects anything else.
+- **The extension is sandboxed.** It cannot open arbitrary files, spawn processes or reach the
+  network. Its only exception is the bridge socket in `/private/tmp`; its only other way out is
+  `nativeMessaging` to the containing app.
 - **Autofill stays in the top frame.** `all_frames` is disabled for every content script, so
   embedded cross-origin iframes never receive credentials.
-- **Releases are signed and notarized.** Every DMG carries a Developer ID signature and a stapled
-  notarization ticket. See [Verifying a release](docs/RELEASING.md#verifying-a-release).
+- **Releases are ad-hoc signed, not notarized.** The Apple Developer Program license is currently
+  revoked, so every release is an unsigned ZIP (ad-hoc signed, no provisioning profile) installed
+  via the Homebrew tap. See [Verifying a release](docs/RELEASING.md#verifying-a-release).
 
 Found a vulnerability? Please report it privately — see [SECURITY.md](SECURITY.md).
 
@@ -186,10 +204,13 @@ Found a vulnerability? Please report it privately — see [SECURITY.md](SECURITY
 
 ## Download
 
-- [GitHub Releases](https://github.com/DrRamm/SafariKeePassXC/releases) — signed and notarized DMGs
+- [Homebrew tap](https://github.com/DrRamm/homebrew-tap) (`brew tap drramm/tap`) — the easiest
+  way to install and update
+- [GitHub Releases](https://github.com/DrRamm/SafariKeePassXC/releases) — unsigned ZIP +
+  `.sha256` fallback for manual installs
 
-Every release DMG is signed with a Developer ID Application certificate, notarized by Apple and
-stapled. See [Verifying a release](docs/RELEASING.md#verifying-a-release).
+Every release is an ad-hoc-signed ZIP of the app bundle, not notarized by Apple. Verify the
+checksum published next to the ZIP, and read [Verifying a release](docs/RELEASING.md#verifying-a-release).
 
 ## Development
 
@@ -212,16 +233,16 @@ xcodebuild test \
   CODE_SIGNING_ALLOWED=NO
 ```
 
-The Keychain-backed tests (`AssociationStore`, `BridgeToken.verify`) are skipped automatically when
+The Keychain-backed tests (`AssociationStore`) are skipped automatically when
 the test host is not signed with a provisioning profile. Run them from Xcode with your team
 selected to execute them.
 
 `scripts/check-versions.sh` verifies that the app and extension `MARKETING_VERSION` values and the
 extension manifest version all match.
 
-Releases are fully automated by GitHub Actions: version checks, tests, Developer ID signing,
-notarization and publishing. The process, the required repository secrets and the steps to verify
-a download are in [docs/RELEASING.md](docs/RELEASING.md).
+Releases are fully automated by GitHub Actions: version checks, tests, ad-hoc signing and
+publishing. The process, the required steps and the steps to verify a download are in
+[docs/RELEASING.md](docs/RELEASING.md).
 
 Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 

@@ -312,21 +312,57 @@
         "message": "ಶೀರ್ಷಿಕೆ, ಬಳಕೆದಾರಹೆಸರು ಅಥವಾ ಸೈಟ್"
     },
     "search_hint": {
-        "message": "ಈ ಸೈಟ್‌ನ ಲಾಗಿನ್‌ಗಳಲ್ಲಿ ಹುಡುಕುತ್ತದೆ."
-    },
-    "search_in_keepassxc": {
-        "message": "KeePassXC ನಲ್ಲಿ ಹುಡುಕಿ"
-    },
-    "search_results": {
-        "message": "ಸಿಕ್ಕಿದ್ದು: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "ಈ ಸೈಟ್ ಮತ್ತು ನಿಮ್ಮ ಸಂಪೂರ್ಣ ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಹುಡುಕುತ್ತದೆ."
     },
     "search_all": {
         "message": "ಈ ಸೈಟ್‌ಗೆ ನಮೂದುಗಳು"
     },
     "search_empty": {
         "message": "ಏನೂ ಸಿಗಲಿಲ್ಲ"
+    },
+    "search_all_entries": {
+        "message": "ಎಲ್ಲಾ ನಮೂದುಗಳು"
+    },
+    "search_database_denied": {
+        "message": "ಸಂಪೂರ್ಣ ಡೇಟಾಬೇಸ್ ಹುಡುಕಾಟ ಆಫ್ ಆಗಿದೆ."
+    },
+    "search_entry_unavailable": {
+        "message": "ಈ ನಮೂದಿನಲ್ಲಿ ಬ್ರೌಸರ್‌ಗಾಗಿ ಲಾಗಿನ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಲಭ್ಯವಿಲ್ಲ."
+    },
+    "search_database_unsupported": {
+        "message": "ಸಂಪೂರ್ಣ ಡೇಟಾಬೇಸ್ ಹುಡುಕಾಟ ಲಭ್ಯವಿಲ್ಲ. KeePassXC 2.8 ಅಥವಾ ಹೊಸದು ಚಾಲನೆಯಲ್ಲಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿ."
+    },
+    "search_help_title": {
+        "message": "ಸಂಪೂರ್ಣ ಡೇಟಾಬೇಸ್ ಹುಡುಕಾಟವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC ತೆರೆಯಿರಿ."
+    },
+    "search_help_step_settings": {
+        "message": "KeePassXC → ಸೆಟ್ಟಿಂಗ್‌ಗಳು… → ಬ್ರೌಸರ್ ಸಂಯೋಜನೆಗೆ ಹೋಗಿ."
+    },
+    "search_help_step_toggle": {
+        "message": "«ಸಂಪರ್ಕಿತ ಡೇಟಾಬೇಸ್‌ಗಳಲ್ಲಿನ ಎಲ್ಲಾ ನಮೂದುಗಳಿಗೆ ಸೀಮಿತ ಪ್ರವೇಶವನ್ನು ಅನುಮತಿಸಿ» ಆನ್ ಮಾಡಿ."
+    },
+    "search_help_step_check": {
+        "message": "ಇಲ್ಲಿಗೆ ಹಿಂತಿರುಗಿ «ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ» ಒತ್ತಿರಿ."
+    },
+    "search_help_note": {
+        "message": "ವಿಸ್ತರಣೆಗೆ ನಮೂದುಗಳ ಶೀರ್ಷಿಕೆಗಳು ಮತ್ತು URL ಗಳು ಕಾಣುತ್ತವೆ. ಬಳಕೆದಾರಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಇನ್ನೂ ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ನಮೂದಿಗೆ ಮಾತ್ರ ಕೇಳಲಾಗುತ್ತದೆ."
+    },
+    "search_help_open": {
+        "message": "ಹೇಗೆ ಸಕ್ರಿಯಗೊಳಿಸುವುದು"
+    },
+    "search_help_check": {
+        "message": "ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ"
+    },
+    "search_help_close": {
+        "message": "ಮುಚ್ಚಿ"
+    },
+    "search_help_still_off": {
+        "message": "ಇನ್ನೂ ಆಫ್ ಆಗಿದೆ. KeePassXC ನಲ್ಲಿ ಸೆಟ್ಟಿಂಗ್ ಸಕ್ರಿಯಗೊಳಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+    },
+    "search_help_enabled": {
+        "message": "ಸಂಪೂರ್ಣ ಡೇಟಾಬೇಸ್ ಹುಡುಕಾಟ ಆನ್ ಆಗಿದೆ."
     }
 }

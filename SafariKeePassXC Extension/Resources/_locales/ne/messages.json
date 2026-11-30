@@ -312,21 +312,57 @@
         "message": "शीर्षक, प्रयोगकर्ता नाम वा साइट"
     },
     "search_hint": {
-        "message": "यो साइटका लगइनहरूमा खोज्छ।"
-    },
-    "search_in_keepassxc": {
-        "message": "KeePassXC मा खोज्नुहोस्"
-    },
-    "search_results": {
-        "message": "भेटिएको: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "यो साइट र तपाईंको सम्पूर्ण डेटाबेसमा खोज्छ।"
     },
     "search_all": {
         "message": "यो साइटका लागि प्रविष्टिहरू"
     },
     "search_empty": {
         "message": "केही भेटिएन"
+    },
+    "search_all_entries": {
+        "message": "सबै प्रविष्टिहरू"
+    },
+    "search_database_denied": {
+        "message": "सम्पूर्ण डेटाबेसमा खोज बन्द छ।"
+    },
+    "search_entry_unavailable": {
+        "message": "यो प्रविष्टिमा ब्राउजरका लागि लगइन वा पासवर्ड उपलब्ध छैन।"
+    },
+    "search_database_unsupported": {
+        "message": "सम्पूर्ण डेटाबेसमा खोज उपलब्ध छैन। KeePassXC 2.8 वा नयाँ चलिरहेको सुनिश्चित गर्नुहोस्।"
+    },
+    "search_help_title": {
+        "message": "सम्पूर्ण डेटाबेसमा खोज सक्षम गर्नुहोस्"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC खोल्नुहोस्।"
+    },
+    "search_help_step_settings": {
+        "message": "KeePassXC → सेटिङहरू… → ब्राउजर एकीकरणमा जानुहोस्।"
+    },
+    "search_help_step_toggle": {
+        "message": "«जोडिएका डेटाबेसका सबै प्रविष्टिहरूमा सीमित पहुँच अनुमति दिनुहोस्» सक्रिय गर्नुहोस्।"
+    },
+    "search_help_step_check": {
+        "message": "यहाँ फर्केर «फेरि जाँच्नुहोस्» थिच्नुहोस्।"
+    },
+    "search_help_note": {
+        "message": "एक्सटेन्सनले प्रविष्टिका शीर्षक र URL देख्नेछ। लगइन र पासवर्ड अझै पनि तपाईंले छान्नुभएको प्रविष्टिका लागि मात्र मागिनेछ।"
+    },
+    "search_help_open": {
+        "message": "कसरी सक्षम गर्ने"
+    },
+    "search_help_check": {
+        "message": "फेरि जाँच्नुहोस्"
+    },
+    "search_help_close": {
+        "message": "बन्द गर्नुहोस्"
+    },
+    "search_help_still_off": {
+        "message": "अझै बन्द छ। KeePassXC मा सेटिङ सक्षम गरेर फेरि प्रयास गर्नुहोस्।"
+    },
+    "search_help_enabled": {
+        "message": "सम्पूर्ण डेटाबेसमा खोज सक्रिय छ।"
     }
 }

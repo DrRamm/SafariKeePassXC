@@ -1,0 +1,105 @@
+name: Release (unsigned)
+
+# Unsigned release flow for SafariKeePassXC.
+#
+# The app is built and ad-hoc signed without any Apple Developer credentials
+# (the project's Developer ID / notarization flow is disabled while the
+# Apple Developer Program license is revoked). The output is a plain ZIP
+# of the app bundle published to GitHub Releases; installation is done
+# through the companion Homebrew tap (see docs/RELEASING.md).
+#
+# Trigger: push a tag matching v* on main. The zip and checksum are
+# published on the GitHub Release for that tag.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-unsigned-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  APP_PATH: build/Build/Products/Release/SafariKeePassXC.app
+
+jobs:
+  checks:
+    name: Tests and consistency checks
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Build, ad-hoc sign and publish
+    needs: checks
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Ensure the tag points to a commit on main
+        run: |
+          git fetch --no-tags origin +main:refs/remotes/origin/main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "error: $GITHUB_REF_NAME does not point to a commit on main" >&2
+            exit 1
+          fi
+
+      - name: Resolve and check the version
+        id: version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          ./scripts/check-versions.sh "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build the app (no signing)
+        run: |
+          xcodebuild build \
+            -project SafariKeePassXC.xcodeproj \
+            -scheme SafariKeePassXC \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO
+
+      - name: Ad-hoc sign the extension and the app
+        run: |
+          APP="$APP_PATH"
+          APPEX="$APP/Contents/PlugIns/SafariKeePassXC Extension.appex"
+          ENTITLEMENTS="SafariKeePassXC Extension/SafariKeePassXC Extension.ad-hoc.entitlements"
+          codesign --force --sign - --entitlements "$ENTITLEMENTS" "$APPEX"
+          codesign --force --sign - "$APP"
+          codesign --verify --deep --strict "$APP"
+          codesign -d --verbose=4 "$APP" 2>&1 | tee codesign.txt
+          grep -q "Signature=adhoc" codesign.txt
+          codesign -d --verbose=4 "$APPEX" 2>&1 | tee codesign-extension.txt
+          grep -q "Signature=adhoc" codesign-extension.txt
+
+      - name: Pack the ZIP and checksum
+        run: |
+          version="${{ steps.version.outputs.version }}"
+          mkdir -p dist
+          ditto -c -k --keepParent "$APP_PATH" "dist/safarikeepassxc-$version.zip"
+          cd dist
+          shasum -a 256 "safarikeepassxc-$version.zip" > "safarikeepassxc-$version.zip.sha256"
+          cat "safarikeepassxc-$version.zip.sha256"
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${{ steps.version.outputs.version }}"
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/safarikeepassxc-$version.zip" \
+            "dist/safarikeepassxc-$version.zip.sha256" \
+            --title "SafariKeePassXC $version" \
+            --notes "Unsigned build, ad-hoc signed. Not notarized by Apple. Verify: \`shasum -a 256 -c safarikeepassxc-$version.zip.sha256\`" \
+            --generate-notes

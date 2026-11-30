@@ -334,23 +334,57 @@
         "message": "Pamagat, username, o site"
     },
     "search_hint": {
-        "message": "Naghahanap ng mga login para sa site na ito."
-    },
-    "search_in_keepassxc": {
-        "message": "Maghanap sa KeePassXC"
-    },
-    "search_results": {
-        "message": "Natagpuan: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
+        "message": "Naghahanap sa site na ito at sa buong database mo."
     },
     "search_all": {
         "message": "Mga entry para sa site na ito"
     },
     "search_empty": {
         "message": "Walang natagpuan"
+    },
+    "search_all_entries": {
+        "message": "Lahat ng entry"
+    },
+    "search_database_denied": {
+        "message": "Naka-off ang paghahanap sa buong database."
+    },
+    "search_entry_unavailable": {
+        "message": "Walang login o password na available sa browser ang entry na ito."
+    },
+    "search_database_unsupported": {
+        "message": "Hindi available ang paghahanap sa buong database. Tiyaking tumatakbo ang KeePassXC 2.8 o mas bago."
+    },
+    "search_help_title": {
+        "message": "I-enable ang paghahanap sa buong database"
+    },
+    "search_help_step_open": {
+        "message": "Buksan ang KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "Pumunta sa KeePassXC → Mga Setting… → Integrasyon ng Browser."
+    },
+    "search_help_step_toggle": {
+        "message": "I-on ang «Payagan ang limitadong access sa lahat ng entry sa mga konektadong database»."
+    },
+    "search_help_step_check": {
+        "message": "Bumalik dito at i-tap ang «Suriin muli»."
+    },
+    "search_help_note": {
+        "message": "Makikita ng extension ang mga pamagat at URL ng entry. Ang username at password ay hinihiling pa rin para lamang sa entry na pipiliin mo."
+    },
+    "search_help_open": {
+        "message": "Paano i-enable"
+    },
+    "search_help_check": {
+        "message": "Suriin muli"
+    },
+    "search_help_close": {
+        "message": "Isara"
+    },
+    "search_help_still_off": {
+        "message": "Naka-off pa rin. I-enable ang setting sa KeePassXC at subukan muli."
+    },
+    "search_help_enabled": {
+        "message": "Naka-on ang paghahanap sa buong database."
     }
 }

@@ -9,7 +9,7 @@ const moduleUrl = new URL(
     "../SafariKeePassXC Extension/Resources/popup-search.js",
     import.meta.url
 );
-const { filterEntries } = await import(moduleUrl.href);
+const { filterEntries, filterDatabaseEntries } = await import(moduleUrl.href);
 
 const entries = [
     { uuid: "1", name: "GitHub", login: "octocat", group: "Development", domain: "github.com" },
@@ -37,4 +37,69 @@ test("tolerates missing fields and a non-array input", () => {
     assert.deepEqual(filterEntries([{ uuid: "4", name: "Only name" }], "only"), [{ uuid: "4", name: "Only name" }]);
     assert.deepEqual(filterEntries(null, "x"), []);
     assert.deepEqual(filterEntries(entries, null).length, 3);
+});
+
+const databaseEntries = [
+    { uuid: "a", name: "GitHub", url: "https://github.com" },
+    { uuid: "b", name: "Router", url: "https://192.168.1.1" },
+    { uuid: "c", name: "No URL" },
+];
+
+test("database search matches title and URL case-insensitively", () => {
+    assert.deepEqual(filterDatabaseEntries(databaseEntries, "github").map((entry) => entry.uuid), ["a"]);
+    assert.deepEqual(filterDatabaseEntries(databaseEntries, "GITHUB.COM").map((entry) => entry.uuid), ["a"]);
+    assert.deepEqual(filterDatabaseEntries(databaseEntries, "192.168").map((entry) => entry.uuid), ["b"]);
+    assert.deepEqual(filterDatabaseEntries(databaseEntries, "no url").map((entry) => entry.uuid), ["c"]);
+});
+
+test("database search ignores the http/https scheme", () => {
+    const mixed = [
+        { uuid: "http", name: "Plain", url: "http://example.com/login" },
+        { uuid: "https", name: "Secure", url: "https://example.com/login" },
+    ];
+
+    assert.deepEqual(
+        filterDatabaseEntries(mixed, "https://example.com").map((entry) => entry.uuid),
+        ["http", "https"]
+    );
+    assert.deepEqual(
+        filterDatabaseEntries(mixed, "http://example.com").map((entry) => entry.uuid),
+        ["http", "https"]
+    );
+    assert.deepEqual(
+        filterDatabaseEntries(mixed, "https://example.com/login").map((entry) => entry.uuid),
+        ["http", "https"]
+    );
+    assert.deepEqual(
+        filterDatabaseEntries(mixed, "EXAMPLE.COM").map((entry) => entry.uuid),
+        ["http", "https"]
+    );
+});
+
+test("database search keeps matching a bare scheme", () => {
+    const mixed = [
+        { uuid: "http", name: "Plain", url: "http://example.com" },
+        { uuid: "https", name: "Secure", url: "https://example.com" },
+    ];
+
+    assert.deepEqual(
+        filterDatabaseEntries(mixed, "http").map((entry) => entry.uuid),
+        ["http", "https"]
+    );
+    assert.deepEqual(
+        filterDatabaseEntries(mixed, "https").map((entry) => entry.uuid),
+        ["https"]
+    );
+});
+
+test("database search returns nothing for an empty query", () => {
+    assert.deepEqual(filterDatabaseEntries(databaseEntries, ""), []);
+    assert.deepEqual(filterDatabaseEntries(databaseEntries, "   "), []);
+    assert.deepEqual(filterDatabaseEntries(databaseEntries, null), []);
+});
+
+test("database search tolerates missing fields and a non-array input", () => {
+    assert.deepEqual(filterDatabaseEntries([{ uuid: "d" }], "x"), []);
+    assert.deepEqual(filterDatabaseEntries(null, "x"), []);
+    assert.deepEqual(filterDatabaseEntries(databaseEntries, "nothing"), []);
 });

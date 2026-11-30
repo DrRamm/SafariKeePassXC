@@ -312,21 +312,57 @@
         "message": "Titel, Benutzername oder Website"
     },
     "search_hint": {
-        "message": "Durchsucht die Logins dieser Website."
-    },
-    "search_in_keepassxc": {
-        "message": "In KeePassXC suchen"
-    },
-    "search_results": {
-        "message": "Gefunden: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "Durchsucht diese Website und die gesamte Datenbank."
     },
     "search_all": {
         "message": "Einträge für diese Website"
     },
     "search_empty": {
         "message": "Nichts gefunden"
+    },
+    "search_all_entries": {
+        "message": "Alle Einträge"
+    },
+    "search_database_denied": {
+        "message": "Die Suche in der gesamten Datenbank ist deaktiviert."
+    },
+    "search_entry_unavailable": {
+        "message": "Für diesen Eintrag sind kein Benutzername und kein Passwort für den Browser verfügbar."
+    },
+    "search_database_unsupported": {
+        "message": "Die Suche in der gesamten Datenbank ist nicht verfügbar. Stellen Sie sicher, dass KeePassXC 2.8 oder neuer läuft."
+    },
+    "search_help_title": {
+        "message": "Suche in der gesamten Datenbank aktivieren"
+    },
+    "search_help_step_open": {
+        "message": "Öffnen Sie KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "Gehen Sie zu KeePassXC → Einstellungen… → Browser-Integration."
+    },
+    "search_help_step_toggle": {
+        "message": "Aktivieren Sie „Uneingeschränkten Zugriff auf alle Einträge in verbundenen Datenbanken erlauben“."
+    },
+    "search_help_step_check": {
+        "message": "Kehren Sie hierher zurück und tippen Sie auf „Erneut prüfen“."
+    },
+    "search_help_note": {
+        "message": "Die Erweiterung sieht Eintragstitel und URLs. Benutzername und Passwort werden weiterhin nur für den ausgewählten Eintrag abgefragt."
+    },
+    "search_help_open": {
+        "message": "So aktivieren Sie es"
+    },
+    "search_help_check": {
+        "message": "Erneut prüfen"
+    },
+    "search_help_close": {
+        "message": "Schließen"
+    },
+    "search_help_still_off": {
+        "message": "Noch deaktiviert. Aktivieren Sie die Einstellung in KeePassXC und versuchen Sie es erneut."
+    },
+    "search_help_enabled": {
+        "message": "Die Suche in der gesamten Datenbank ist aktiviert."
     }
 }

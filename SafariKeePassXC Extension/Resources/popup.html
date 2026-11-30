@@ -150,13 +150,37 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
                     </button>
                 </div>
-                <div class="search-hint" data-i18n="search_hint">Searches logins for this site.</div>
-                <button type="button" class="pill search-keepassxc" id="search-keepassxc" data-i18n="search_in_keepassxc">Search in KeePassXC</button>
-                <div class="section-label"><span id="search-label"></span></div>
-                <div class="group results" id="search-results"></div>
+                <div class="search-hint" data-i18n="search_hint">Searches this site and your whole database.</div>
+                <div class="search-hint search-denied" id="search-denied" hidden>
+                    <span data-i18n="search_database_denied">Whole-database search is off.</span>
+                    <button type="button" class="link-button" id="search-help-open" data-i18n="search_help_open">How to enable</button>
+                </div>
+                <div class="search-hint search-denied" id="search-unsupported" data-i18n="search_database_unsupported" hidden>Whole-database search is unavailable. Make sure KeePassXC 2.8 or newer is running.</div>
+                <div class="results" id="search-results"></div>
             </section>
         </main>
     </div>
+
+    <dialog class="search-help" id="search-help" aria-labelledby="search-help-title" aria-describedby="search-help-note">
+        <div class="search-help-head">
+            <h2 id="search-help-title" data-i18n="search_help_title">Enable whole-database search</h2>
+            <button type="button" class="icon-btn" id="search-help-close" data-i18n-aria="search_help_close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+        </div>
+        <ol class="search-help-steps">
+            <li data-i18n="search_help_step_open">Open KeePassXC.</li>
+            <li data-i18n="search_help_step_settings">Go to KeePassXC → Settings… → Browser Integration.</li>
+            <li data-i18n="search_help_step_toggle">Turn on “Allow limited access to all entries in connected databases”.</li>
+            <li data-i18n="search_help_step_check">Return here and tap “Check again”.</li>
+        </ol>
+        <p class="search-help-note" id="search-help-note" data-i18n="search_help_note">The extension will see entry titles and URLs. Usernames and passwords are still requested only for the entry you pick.</p>
+        <p class="search-help-status" id="search-help-status" role="status" aria-live="polite" hidden></p>
+        <div class="search-help-actions">
+            <button type="button" class="pill" id="search-help-dismiss" data-i18n="search_help_close">Close</button>
+            <button type="button" class="pill primary" id="search-help-check" data-i18n="search_help_check">Check again</button>
+        </div>
+    </dialog>
 
     <div class="toast" id="toast" role="status">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>

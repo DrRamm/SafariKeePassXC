@@ -405,19 +405,8 @@
         "description": "Placeholder of the search field."
     },
     "search_hint": {
-        "message": "Searches logins for this site.",
-        "description": "Explains that the search is scoped to the current site."
-    },
-    "search_in_keepassxc": {
-        "message": "Search in KeePassXC",
-        "description": "Opens KeePassXC's global search for the whole database."
-    },
-    "search_results": {
-        "message": "Found: $COUNT$",
-        "description": "Search results label.",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "Searches this site and your whole database.",
+        "description": "Explains the two search scopes."
     },
     "search_all": {
         "message": "Entries for this site",
@@ -426,5 +415,65 @@
     "search_empty": {
         "message": "Nothing found",
         "description": "Search empty result text."
+    },
+    "search_all_entries": {
+        "message": "All entries",
+        "description": "Section label for matches from the whole database."
+    },
+    "search_database_denied": {
+        "message": "Whole-database search is off.",
+        "description": "Shown when KeePassXC refuses to list all entries."
+    },
+    "search_entry_unavailable": {
+        "message": "This entry has no login or password available for the browser.",
+        "description": "Shown when a database search result cannot be used for autofill."
+    },
+    "search_database_unsupported": {
+        "message": "Whole-database search is unavailable. Make sure KeePassXC 2.8 or newer is running.",
+        "description": "Shown when the whole-database listing is unavailable for any other reason."
+    },
+    "search_help_title": {
+        "message": "Enable whole-database search",
+        "description": "Whole-database search setup help."
+    },
+    "search_help_step_open": {
+        "message": "Open KeePassXC.",
+        "description": "Whole-database search setup help."
+    },
+    "search_help_step_settings": {
+        "message": "Go to KeePassXC → Settings… → Browser Integration.",
+        "description": "Whole-database search setup help."
+    },
+    "search_help_step_toggle": {
+        "message": "Turn on “Allow limited access to all entries in connected databases”.",
+        "description": "Whole-database search setup help."
+    },
+    "search_help_step_check": {
+        "message": "Return here and tap “Check again”.",
+        "description": "Whole-database search setup help."
+    },
+    "search_help_note": {
+        "message": "The extension will see entry titles and URLs. Usernames and passwords are still requested only for the entry you pick.",
+        "description": "Whole-database search setup help."
+    },
+    "search_help_open": {
+        "message": "How to enable",
+        "description": "Whole-database search setup help."
+    },
+    "search_help_check": {
+        "message": "Check again",
+        "description": "Whole-database search setup help."
+    },
+    "search_help_close": {
+        "message": "Close",
+        "description": "Whole-database search setup help."
+    },
+    "search_help_still_off": {
+        "message": "Still off. Enable the setting in KeePassXC and try again.",
+        "description": "Whole-database search setup help."
+    },
+    "search_help_enabled": {
+        "message": "Whole-database search is on.",
+        "description": "Toast after the user enables the setting."
     }
 }

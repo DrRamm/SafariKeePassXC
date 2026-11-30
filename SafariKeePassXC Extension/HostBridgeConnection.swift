@@ -2,31 +2,29 @@
 //  HostBridgeConnection.swift
 //  SafariKeePassXC Extension
 //
-//  Connects to the host app's BridgeServer over a Unix socket inside this
-//  extension's sandbox container - the only place a sandboxed appex can
-//  reach. One connection per request; the process can get killed anytime.
+//  Connects to the host app's BridgeServer over a Unix socket in /private/tmp.
+//  The extension's sandbox exception allows network-outbound to that directory,
+//  and the host verifies this process's code signature before serving it. One
+//  connection per request; the process can get killed anytime.
 //
 //  Wire format: UInt32 LE length prefix + UTF-8 JSON, matches BridgeServer.
 //
 //  Raw POSIX sockets instead of Network.framework: NWConnection was unreliable on macOS 27.0.
 //
-//  Timeouts: short for connect/send and the auth handshake; long for the
-//  actual response, since the host may be waiting on KeePassXC (and the user).
+//  Timeouts: short for connect/send; long for the actual response, since the
+//  host may be waiting on KeePassXC (and the user).
 
 import Foundation
 import Darwin
 
 enum HostBridgeError: LocalizedError {
     case hostAppNotRunning
-    case bridgeAuthFailed
     case transportFailed(String)
 
     var errorDescription: String? {
         switch self {
         case .hostAppNotRunning:
             return "host_app_not_running"
-        case .bridgeAuthFailed:
-            return "bridge_auth_failed"
         case .transportFailed(let reason):
             return "bridge_transport_failed: \(reason)"
         }
@@ -37,42 +35,17 @@ enum HostBridgeConnection {
 
     private static let connectTimeout: TimeInterval = 5
     private static let sendTimeout: TimeInterval = 5
-    private static let handshakeTimeout: TimeInterval = 5
     private static let responseTimeout: TimeInterval = 130
 
+    // Keep in sync with BridgeSocket in the host app.
     private static var socketPath: String {
-        (NSHomeDirectory() as NSString).appendingPathComponent("kpxc-bridge.sock")
+        "/private/tmp/yauheni.tech.SafariKeePassXC.bridge.\(getuid()).sock"
     }
 
     static func roundTrip(_ request: [String: Any]) async throws -> [String: Any] {
         let fd = try await connect(to: socketPath)
         defer { close(fd) }
         setTimeout(fd, option: SO_SNDTIMEO, seconds: sendTimeout)
-        setTimeout(fd, option: SO_RCVTIMEO, seconds: handshakeTimeout)
-
-        // Authenticate before sending any request. The token was written to
-        // the shared Keychain access group by the host app on launch.
-        guard let token = BridgeToken.load() else {
-            throw HostBridgeError.hostAppNotRunning
-        }
-        let handshakeBody = try JSONSerialization.data(
-            withJSONObject: ["action": "bridge-auth", "token": token.hexString]
-        )
-        var handshakeFrame = withUnsafeBytes(of: UInt32(handshakeBody.count).littleEndian) { Data($0) }
-        handshakeFrame.append(handshakeBody)
-        try await send(handshakeFrame, to: fd)
-
-        let ackHeader = try await receive(exactly: 4, from: fd)
-        let ackLength = ackHeader.withUnsafeBytes { $0.loadUnaligned(as: UInt32.self) }.littleEndian
-        guard ackLength > 0, ackLength < 1024 else {
-            throw HostBridgeError.transportFailed("invalid_handshake_frame")
-        }
-        let ackBody = try await receive(exactly: Int(ackLength), from: fd)
-        guard let ack = try JSONSerialization.jsonObject(with: ackBody) as? [String: Any],
-              ack["success"] as? Bool == true else {
-            throw HostBridgeError.bridgeAuthFailed
-        }
-
         setTimeout(fd, option: SO_RCVTIMEO, seconds: responseTimeout)
         let body = try JSONSerialization.data(withJSONObject: request)
         var frame = withUnsafeBytes(of: UInt32(body.count).littleEndian) { Data($0) }
@@ -81,7 +54,8 @@ enum HostBridgeConnection {
 
         let header = try await receive(exactly: 4, from: fd)
         let length = header.withUnsafeBytes { $0.loadUnaligned(as: UInt32.self) }.littleEndian
-        guard length > 0, length < 1024 * 1024 else {
+        // Matches the client's 4 MB response cap (whole-database listings).
+        guard length > 0, length <= 4 * 1024 * 1024 else {
             throw HostBridgeError.transportFailed("invalid_frame")
         }
         let responseBody = try await receive(exactly: Int(length), from: fd)

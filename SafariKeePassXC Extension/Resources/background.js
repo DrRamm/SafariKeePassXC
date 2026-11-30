@@ -18,6 +18,7 @@ import {
     PUBLIC_SUFFIX_WILDCARDS,
     PUBLIC_SUFFIX_EXCEPTIONS,
 } from "./public-suffixes.js";
+import { pageVariants, mergeSiteEntries, schemeOf, withScheme } from "./site-url.js";
 
 const NATIVE_APP_ID = "yauheni.tech.SafariKeePassXC";
 
@@ -351,13 +352,93 @@ browser.runtime.onMessage.addListener((request, sender) => {
         return Promise.resolve({ success: false, error: "forbidden_action" });
     }
 
-    const urlBoundActions = ["get-logins"];
-    if (urlBoundActions.includes(message.action) && sender.tab && sender.url) {
-        message.url = sender.url;
+    // The whole-database listing is popup-only: a content script must not be
+    // able to enumerate every entry title and URL.
+    if (message.action === "get-database-entries" && sender.tab) {
+        return Promise.resolve({ success: false, error: "forbidden_action" });
+    }
+
+    if (message.action === "get-logins") {
+        return forwardGetLogins(message, sender);
     }
 
     return browser.runtime.sendNativeMessage(NATIVE_APP_ID, message);
 });
+
+// KeePassXC matches entries by scheme, so an entry stored as http:// never
+// matches an https:// page. Ask KeePassXC for both variants of the page and
+// merge the entries, which makes the scheme irrelevant to the site list.
+//
+// The page URL is always taken from the sender, never from the message: a
+// content script must not be able to choose which site's logins it receives.
+async function forwardGetLogins(message, sender) {
+    let pageUrl;
+    if (sender.tab) {
+        // A tab sender must always be identified by its own URL. Falling back
+        // to the message would let a content script ask for another site's
+        // logins, so fail closed when Safari does not expose it.
+        if (typeof sender.url !== "string" || sender.url.length === 0) {
+            return { success: false, id: message.id, error: "no_sender_url" };
+        }
+        pageUrl = sender.url;
+    } else {
+        // The popup is trusted and sends the active tab's URL itself.
+        pageUrl = message.url;
+    }
+
+    const variants = typeof pageUrl === "string" ? pageVariants(pageUrl) : [];
+
+    // Synthetic keepassxc://by-uuid/ and by-path/ lookups, and unparsable
+    // URLs, are forwarded untouched.
+    if (variants.length <= 1) {
+        return browser.runtime.sendNativeMessage(NATIVE_APP_ID, { ...message, url: pageUrl });
+    }
+
+    const responses = await Promise.all(variants.map((url) => {
+        const payload = { ...message, url };
+        // submitUrl describes the same form, so it must follow the variant's
+        // scheme or KeePassXC would compare an https submit URL with an http
+        // page.
+        const scheme = schemeOf(url);
+        if (scheme && typeof message.submitUrl === "string") {
+            const submitVariant = withScheme(message.submitUrl, scheme);
+            if (submitVariant) payload.submitUrl = submitVariant;
+        }
+        return browser.runtime.sendNativeMessage(NATIVE_APP_ID, payload)
+            .then((response) => ({ response }))
+            .catch((error) => ({ error }));
+    }));
+
+    const entries = [];
+    let firstError = null;
+    let firstRealError = null;
+    for (const { response, error } of responses) {
+        if (response?.success) {
+            entries.push(response.result?.entries ?? []);
+            continue;
+        }
+        const failure = response?.error ?? error?.message ?? "get_logins_failed";
+        firstError ??= failure;
+        // "No logins found" is the benign empty result; anything else is a
+        // real failure the caller must see even if the other scheme answered.
+        if (!isNoLoginsError(failure)) firstRealError ??= failure;
+    }
+
+    const merged = mergeSiteEntries(...entries);
+    if (merged.length === 0) {
+        // Nothing to show: surface a real failure first, then the benign
+        // "no logins" error, and only then an honest empty result.
+        if (firstRealError) return { success: false, id: message.id, error: firstRealError };
+        if (firstError) return { success: false, id: message.id, error: firstError };
+        return { success: true, id: message.id, result: { count: 0, entries: [] } };
+    }
+
+    return { success: true, id: message.id, result: { count: merged.length, entries: merged } };
+}
+
+function isNoLoginsError(error) {
+    return String(error ?? "").toLowerCase().includes("keepassxc_error 15");
+}
 
 // Exported for the Node unit tests. The extension itself never reads this.
 export const __test = {
@@ -366,4 +447,5 @@ export const __test = {
     validatePublicKey,
     base64UrlByteLength,
     handlePasskeyMessage,
+    forwardGetLogins,
 };

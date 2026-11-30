@@ -312,21 +312,57 @@
         "message": "শিরোনাম, ব্যবহারকারীর নাম বা সাইট"
     },
     "search_hint": {
-        "message": "এই সাইটের লগইন খোঁজে।"
-    },
-    "search_in_keepassxc": {
-        "message": "KeePassXC-তে খুঁজুন"
-    },
-    "search_results": {
-        "message": "পাওয়া গেছে: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "এই সাইট এবং আপনার সম্পূর্ণ ডেটাবেসে অনুসন্ধান করে।"
     },
     "search_all": {
         "message": "এই সাইটের এন্ট্রি"
     },
     "search_empty": {
         "message": "কিছু পাওয়া যায়নি"
+    },
+    "search_all_entries": {
+        "message": "সমস্ত এন্ট্রি"
+    },
+    "search_database_denied": {
+        "message": "সম্পূর্ণ ডেটাবেস অনুসন্ধান বন্ধ আছে।"
+    },
+    "search_entry_unavailable": {
+        "message": "এই এন্ট্রিতে ব্রাউজারের জন্য কোনো লগইন বা পাসওয়ার্ড নেই।"
+    },
+    "search_database_unsupported": {
+        "message": "সম্পূর্ণ ডেটাবেসে অনুসন্ধান উপলব্ধ নয়। নিশ্চিত করুন যে KeePassXC 2.8 বা নতুনতর চলছে।"
+    },
+    "search_help_title": {
+        "message": "সম্পূর্ণ ডেটাবেস অনুসন্ধান সক্ষম করুন"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC খুলুন।"
+    },
+    "search_help_step_settings": {
+        "message": "KeePassXC → সেটিংস… → ব্রাউজার ইন্টিগ্রেশনে যান।"
+    },
+    "search_help_step_toggle": {
+        "message": "«সংযুক্ত ডেটাবেসের সমস্ত এন্ট্রিতে সীমিত অ্যাক্সেসের অনুমতি দিন» চালু করুন।"
+    },
+    "search_help_step_check": {
+        "message": "এখানে ফিরে এসে «আবার পরীক্ষা করুন» চাপুন।"
+    },
+    "search_help_note": {
+        "message": "এক্সটেনশন এন্ট্রির শিরোনাম ও URL দেখবে। ব্যবহারকারীর নাম ও পাসওয়ার্ড এখনও শুধু আপনার বেছে নেওয়া এন্ট্রির জন্য চাওয়া হবে।"
+    },
+    "search_help_open": {
+        "message": "কীভাবে সক্ষম করবেন"
+    },
+    "search_help_check": {
+        "message": "আবার পরীক্ষা করুন"
+    },
+    "search_help_close": {
+        "message": "বন্ধ করুন"
+    },
+    "search_help_still_off": {
+        "message": "এখনও বন্ধ। KeePassXC-এ সেটিংটি সক্ষম করে আবার চেষ্টা করুন।"
+    },
+    "search_help_enabled": {
+        "message": "সম্পূর্ণ ডেটাবেস অনুসন্ধান চালু আছে।"
     }
 }

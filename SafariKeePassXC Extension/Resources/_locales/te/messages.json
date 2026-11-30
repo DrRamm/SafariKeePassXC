@@ -312,21 +312,57 @@
         "message": "శీర్షిక, వినియోగదారు పేరు లేదా సైట్"
     },
     "search_hint": {
-        "message": "ఈ సైట్ లాగిన్‌లలో వెతుకుతుంది."
-    },
-    "search_in_keepassxc": {
-        "message": "KeePassXC లో వెతుకు"
-    },
-    "search_results": {
-        "message": "కనుగొన్నవి: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "ఈ సైట్ మరియు మీ మొత్తం డేటాబేస్‌లో వెతుకుతుంది."
     },
     "search_all": {
         "message": "ఈ సైట్ కోసం ఎంట్రీలు"
     },
     "search_empty": {
         "message": "ఏమీ కనుగొనబడలేదు"
+    },
+    "search_all_entries": {
+        "message": "అన్ని నమోదులు"
+    },
+    "search_database_denied": {
+        "message": "మొత్తం డేటాబేస్ శోధన ఆఫ్‌లో ఉంది."
+    },
+    "search_entry_unavailable": {
+        "message": "ఈ నమోదులో బ్రౌజర్ కోసం లాగిన్ లేదా పాస్‌వర్డ్ అందుబాటులో లేదు."
+    },
+    "search_database_unsupported": {
+        "message": "మొత్తం డేటాబేస్ శోధన అందుబాటులో లేదు. KeePassXC 2.8 లేదా కొత్తది అమలవుతోందని నిర్ధారించుకోండి."
+    },
+    "search_help_title": {
+        "message": "మొత్తం డేటాబేస్ శోధనను ప్రారంభించండి"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC తెరవండి."
+    },
+    "search_help_step_settings": {
+        "message": "KeePassXC → సెట్టింగ్‌లు… → బ్రౌజర్ ఇంటిగ్రేషన్‌కు వెళ్లండి."
+    },
+    "search_help_step_toggle": {
+        "message": "«కనెక్ట్ చేసిన డేటాబేస్‌లలోని అన్ని నమోదులకు పరిమిత యాక్సెస్‌ను అనుమతించండి» ఆన్ చేయండి."
+    },
+    "search_help_step_check": {
+        "message": "ఇక్కడికి తిరిగి వచ్చి «మళ్లీ తనిఖీ చేయండి» నొక్కండి."
+    },
+    "search_help_note": {
+        "message": "పొడిగింపు నమోదుల శీర్షికలు మరియు URLలను చూస్తుంది. వినియోగదారు పేరు మరియు పాస్‌వర్డ్ ఇప్పటికీ మీరు ఎంచుకున్న నమోదు కోసం మాత్రమే అడగబడతాయి."
+    },
+    "search_help_open": {
+        "message": "ఎలా ప్రారంభించాలి"
+    },
+    "search_help_check": {
+        "message": "మళ్లీ తనిఖీ చేయండి"
+    },
+    "search_help_close": {
+        "message": "మూసివేయండి"
+    },
+    "search_help_still_off": {
+        "message": "ఇంకా ఆఫ్‌లో ఉంది. KeePassXCలో సెట్టింగ్‌ను ప్రారంభించి మళ్లీ ప్రయత్నించండి."
+    },
+    "search_help_enabled": {
+        "message": "మొత్తం డేటాబేస్ శోధన ఆన్‌లో ఉంది."
     }
 }

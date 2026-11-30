@@ -334,23 +334,57 @@
         "message": "Tiêu đề, tên người dùng hoặc trang"
     },
     "search_hint": {
-        "message": "Tìm kiếm thông tin đăng nhập cho trang này."
-    },
-    "search_in_keepassxc": {
-        "message": "Tìm kiếm trong KeePassXC"
-    },
-    "search_results": {
-        "message": "Tìm thấy: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
+        "message": "Tìm kiếm trên trang này và toàn bộ cơ sở dữ liệu của bạn."
     },
     "search_all": {
         "message": "Các mục cho trang này"
     },
     "search_empty": {
         "message": "Không tìm thấy gì"
+    },
+    "search_all_entries": {
+        "message": "Tất cả mục"
+    },
+    "search_database_denied": {
+        "message": "Tìm kiếm toàn bộ cơ sở dữ liệu đang tắt."
+    },
+    "search_entry_unavailable": {
+        "message": "Mục này không có tên đăng nhập hoặc mật khẩu dành cho trình duyệt."
+    },
+    "search_database_unsupported": {
+        "message": "Tìm kiếm toàn bộ cơ sở dữ liệu không khả dụng. Hãy đảm bảo KeePassXC 2.8 trở lên đang chạy."
+    },
+    "search_help_title": {
+        "message": "Bật tìm kiếm toàn bộ cơ sở dữ liệu"
+    },
+    "search_help_step_open": {
+        "message": "Mở KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "Đi tới KeePassXC → Cài đặt… → Tích hợp trình duyệt."
+    },
+    "search_help_step_toggle": {
+        "message": "Bật «Cho phép truy cập hạn chế tới tất cả mục trong các cơ sở dữ liệu đã kết nối»."
+    },
+    "search_help_step_check": {
+        "message": "Quay lại đây và nhấn «Kiểm tra lại»."
+    },
+    "search_help_note": {
+        "message": "Tiện ích sẽ thấy tiêu đề và URL của các mục. Tên đăng nhập và mật khẩu vẫn chỉ được yêu cầu cho mục bạn chọn."
+    },
+    "search_help_open": {
+        "message": "Cách bật"
+    },
+    "search_help_check": {
+        "message": "Kiểm tra lại"
+    },
+    "search_help_close": {
+        "message": "Đóng"
+    },
+    "search_help_still_off": {
+        "message": "Vẫn tắt. Hãy bật cài đặt trong KeePassXC và thử lại."
+    },
+    "search_help_enabled": {
+        "message": "Tìm kiếm toàn bộ cơ sở dữ liệu đã bật."
     }
 }

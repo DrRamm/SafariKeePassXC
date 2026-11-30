@@ -312,21 +312,57 @@
         "message": "Titre, nom d’utilisateur ou site"
     },
     "search_hint": {
-        "message": "Recherche dans les identifiants de ce site."
-    },
-    "search_in_keepassxc": {
-        "message": "Rechercher dans KeePassXC"
-    },
-    "search_results": {
-        "message": "Trouvés : $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "Recherche sur ce site et dans toute la base de données."
     },
     "search_all": {
         "message": "Entrées pour ce site"
     },
     "search_empty": {
         "message": "Aucun résultat"
+    },
+    "search_all_entries": {
+        "message": "Toutes les entrées"
+    },
+    "search_database_denied": {
+        "message": "La recherche dans toute la base est désactivée."
+    },
+    "search_entry_unavailable": {
+        "message": "Aucun identifiant ni mot de passe n’est disponible pour ce navigateur dans cette entrée."
+    },
+    "search_database_unsupported": {
+        "message": "La recherche dans toute la base est indisponible. Vérifiez que KeePassXC 2.8 ou version ultérieure est en cours d’exécution."
+    },
+    "search_help_title": {
+        "message": "Activer la recherche dans toute la base"
+    },
+    "search_help_step_open": {
+        "message": "Ouvrez KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "Allez dans KeePassXC → Paramètres… → Intégration du navigateur."
+    },
+    "search_help_step_toggle": {
+        "message": "Activez « Autoriser l’accès limité à toutes les entrées des bases connectées »."
+    },
+    "search_help_step_check": {
+        "message": "Revenez ici et appuyez sur « Vérifier à nouveau »."
+    },
+    "search_help_note": {
+        "message": "L’extension verra les titres et les URL des entrées. Le nom d’utilisateur et le mot de passe ne sont toujours demandés que pour l’entrée choisie."
+    },
+    "search_help_open": {
+        "message": "Comment l’activer"
+    },
+    "search_help_check": {
+        "message": "Vérifier à nouveau"
+    },
+    "search_help_close": {
+        "message": "Fermer"
+    },
+    "search_help_still_off": {
+        "message": "Toujours désactivé. Activez le réglage dans KeePassXC et réessayez."
+    },
+    "search_help_enabled": {
+        "message": "La recherche dans toute la base est activée."
     }
 }

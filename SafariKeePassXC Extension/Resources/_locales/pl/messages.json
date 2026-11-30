@@ -334,23 +334,57 @@
         "message": "Tytuł, nazwa użytkownika lub witryna"
     },
     "search_hint": {
-        "message": "Przeszukuje loginy dla tej witryny."
-    },
-    "search_in_keepassxc": {
-        "message": "Szukaj w KeePassXC"
-    },
-    "search_results": {
-        "message": "Znaleziono: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
+        "message": "Przeszukuje tę witrynę i całą bazę danych."
     },
     "search_all": {
         "message": "Wpisy dla tej witryny"
     },
     "search_empty": {
         "message": "Nic nie znaleziono"
+    },
+    "search_all_entries": {
+        "message": "Wszystkie wpisy"
+    },
+    "search_database_denied": {
+        "message": "Wyszukiwanie w całej bazie jest wyłączone."
+    },
+    "search_entry_unavailable": {
+        "message": "Ten wpis nie ma loginu ani hasła dostępnych dla przeglądarki."
+    },
+    "search_database_unsupported": {
+        "message": "Wyszukiwanie w całej bazie jest niedostępne. Upewnij się, że działa KeePassXC 2.8 lub nowszy."
+    },
+    "search_help_title": {
+        "message": "Włącz wyszukiwanie w całej bazie"
+    },
+    "search_help_step_open": {
+        "message": "Otwórz KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "Przejdź do KeePassXC → Ustawienia… → Integracja z przeglądarką."
+    },
+    "search_help_step_toggle": {
+        "message": "Włącz „Zezwalaj na ograniczony dostęp do wszystkich wpisów w połączonych bazach”."
+    },
+    "search_help_step_check": {
+        "message": "Wróć tutaj i naciśnij „Sprawdź ponownie”."
+    },
+    "search_help_note": {
+        "message": "Rozszerzenie zobaczy tytuły i adresy URL wpisów. Nazwa użytkownika i hasło są nadal wymagane tylko dla wybranego wpisu."
+    },
+    "search_help_open": {
+        "message": "Jak włączyć"
+    },
+    "search_help_check": {
+        "message": "Sprawdź ponownie"
+    },
+    "search_help_close": {
+        "message": "Zamknij"
+    },
+    "search_help_still_off": {
+        "message": "Nadal wyłączone. Włącz ustawienie w KeePassXC i spróbuj ponownie."
+    },
+    "search_help_enabled": {
+        "message": "Wyszukiwanie w całej bazie jest włączone."
     }
 }

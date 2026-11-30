@@ -1,9 +1,16 @@
-name: Release
+name: Release - DISABLED (signed DMG / Developer ID)
+
+# This workflow is disabled while the Apple Developer Program license is
+# revoked: it can't sign with Developer ID, notarize or build the DMG.
+# Use .github/workflows/release-unsigned.yml (unsigned zip + Homebrew tap)
+# instead. The trigger is manually dispatchable so the workflow can be
+# restored later without git surgery; remember to remove the comment first.
+#
+# Trigger: choose "Run workflow" from the Actions tab. Failures with missing
+# secrets are expected until the Apple Developer Program license is restored.
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: write

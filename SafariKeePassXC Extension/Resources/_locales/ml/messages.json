@@ -312,21 +312,57 @@
         "message": "ശീർഷകം, ഉപയോക്തൃനാമം അല്ലെങ്കിൽ സൈറ്റ്"
     },
     "search_hint": {
-        "message": "ഈ സൈറ്റിന്റെ ലോഗിനുകളിൽ തിരയുന്നു."
-    },
-    "search_in_keepassxc": {
-        "message": "KeePassXC-യിൽ തിരയുക"
-    },
-    "search_results": {
-        "message": "കണ്ടെത്തിയത്: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "ഈ സൈറ്റിലും നിങ്ങളുടെ മുഴുവൻ ഡാറ്റാബേസിലും തിരയുന്നു."
     },
     "search_all": {
         "message": "ഈ സൈറ്റിനുള്ള എൻട്രികൾ"
     },
     "search_empty": {
         "message": "ഒന്നും കണ്ടെത്തിയില്ല"
+    },
+    "search_all_entries": {
+        "message": "എല്ലാ എൻട്രികളും"
+    },
+    "search_database_denied": {
+        "message": "മുഴുവൻ ഡാറ്റാബേസിലും തിരയൽ ഓഫാണ്."
+    },
+    "search_entry_unavailable": {
+        "message": "ഈ എൻട്രിയിൽ ബ്രൗസറിനായി ലോഗിൻ അല്ലെങ്കിൽ പാസ്‌വേഡ് ലഭ്യമല്ല."
+    },
+    "search_database_unsupported": {
+        "message": "മുഴുവൻ ഡാറ്റാബേസിലും തിരയൽ ലഭ്യമല്ല. KeePassXC 2.8 അല്ലെങ്കിൽ പുതിയത് പ്രവർത്തിക്കുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക."
+    },
+    "search_help_title": {
+        "message": "മുഴുവൻ ഡാറ്റാബേസിലും തിരയൽ പ്രവർത്തനക്ഷമമാക്കുക"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC തുറക്കുക."
+    },
+    "search_help_step_settings": {
+        "message": "KeePassXC → ക്രമീകരണങ്ങൾ… → ബ്രൗസർ സംയോജനത്തിലേക്ക് പോകുക."
+    },
+    "search_help_step_toggle": {
+        "message": "«ബന്ധിപ്പിച്ച ഡാറ്റാബേസുകളിലെ എല്ലാ എൻട്രികളിലേക്കും പരിമിതമായ ആക്സസ് അനുവദിക്കുക» ഓണാക്കുക."
+    },
+    "search_help_step_check": {
+        "message": "ഇവിടെ തിരികെ വന്ന് «വീണ്ടും പരിശോധിക്കുക» അമർത്തുക."
+    },
+    "search_help_note": {
+        "message": "എക്സ്റ്റൻഷന് എൻട്രികളുടെ ശീർഷകങ്ങളും URL-കളും കാണാം. ഉപയോക്തൃനാമവും പാസ്വേഡും ഇപ്പോഴും നിങ്ങൾ തിരഞ്ഞെടുത്ത എൻട്രിക്ക് മാത്രമേ ആവശ്യപ്പെടൂ."
+    },
+    "search_help_open": {
+        "message": "എങ്ങനെ പ്രവർത്തനക്ഷമമാക്കാം"
+    },
+    "search_help_check": {
+        "message": "വീണ്ടും പരിശോധിക്കുക"
+    },
+    "search_help_close": {
+        "message": "അടയ്ക്കുക"
+    },
+    "search_help_still_off": {
+        "message": "ഇപ്പോഴും ഓഫാണ്. KeePassXC-യിൽ ക്രമീകരണം പ്രവർത്തനക്ഷമമാക്കി വീണ്ടും ശ്രമിക്കുക."
+    },
+    "search_help_enabled": {
+        "message": "മുഴുവൻ ഡാറ്റാബേസിലും തിരയൽ ഓണാണ്."
     }
 }

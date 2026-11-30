@@ -312,21 +312,57 @@
         "message": "Titel, användarnamn eller webbplats"
     },
     "search_hint": {
-        "message": "Söker bland inloggningarna för den här webbplatsen."
-    },
-    "search_in_keepassxc": {
-        "message": "Sök i KeePassXC"
-    },
-    "search_results": {
-        "message": "Hittade: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "Söker på den här webbplatsen och i hela databasen."
     },
     "search_all": {
         "message": "Poster för den här webbplatsen"
     },
     "search_empty": {
         "message": "Inget hittat"
+    },
+    "search_all_entries": {
+        "message": "Alla poster"
+    },
+    "search_database_denied": {
+        "message": "Sökning i hela databasen är av."
+    },
+    "search_entry_unavailable": {
+        "message": "Det här objektet har inget användarnamn eller lösenord tillgängligt för webbläsaren."
+    },
+    "search_database_unsupported": {
+        "message": "Sökning i hela databasen är inte tillgänglig. Kontrollera att KeePassXC 2.8 eller senare körs."
+    },
+    "search_help_title": {
+        "message": "Aktivera sökning i hela databasen"
+    },
+    "search_help_step_open": {
+        "message": "Öppna KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "Gå till KeePassXC → Inställningar… → Webbläsarintegrering."
+    },
+    "search_help_step_toggle": {
+        "message": "Slå på ”Tillåt begränsad åtkomst till alla poster i anslutna databaser”."
+    },
+    "search_help_step_check": {
+        "message": "Gå tillbaka hit och tryck på ”Kontrollera igen”."
+    },
+    "search_help_note": {
+        "message": "Tillägget ser posternas titlar och URL:er. Användarnamn och lösenord efterfrågas fortfarande bara för posten du väljer."
+    },
+    "search_help_open": {
+        "message": "Så aktiverar du det"
+    },
+    "search_help_check": {
+        "message": "Kontrollera igen"
+    },
+    "search_help_close": {
+        "message": "Stäng"
+    },
+    "search_help_still_off": {
+        "message": "Fortfarande av. Aktivera inställningen i KeePassXC och försök igen."
+    },
+    "search_help_enabled": {
+        "message": "Sökning i hela databasen är på."
     }
 }

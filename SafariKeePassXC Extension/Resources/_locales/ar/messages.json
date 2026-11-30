@@ -312,21 +312,57 @@
         "message": "العنوان أو اسم المستخدم أو الموقع"
     },
     "search_hint": {
-        "message": "يبحث في عمليات تسجيل الدخول لهذا الموقع."
-    },
-    "search_in_keepassxc": {
-        "message": "البحث في KeePassXC"
-    },
-    "search_results": {
-        "message": "النتائج: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "يبحث في هذا الموقع وقاعدة البيانات بأكملها."
     },
     "search_all": {
         "message": "إدخالات هذا الموقع"
     },
     "search_empty": {
         "message": "لم يُعثر على شيء"
+    },
+    "search_all_entries": {
+        "message": "كل الإدخالات"
+    },
+    "search_database_denied": {
+        "message": "البحث في قاعدة البيانات بأكملها متوقف."
+    },
+    "search_entry_unavailable": {
+        "message": "لا يوجد اسم مستخدم أو كلمة مرور متاحة للمتصفح في هذا الإدخال."
+    },
+    "search_database_unsupported": {
+        "message": "البحث في قاعدة البيانات بأكملها غير متاح. تأكد من تشغيل KeePassXC 2.8 أو أحدث."
+    },
+    "search_help_title": {
+        "message": "تفعيل البحث في قاعدة البيانات بأكملها"
+    },
+    "search_help_step_open": {
+        "message": "افتح KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "انتقل إلى KeePassXC → الإعدادات… → تكامل المتصفح."
+    },
+    "search_help_step_toggle": {
+        "message": "شغّل «السماح بالوصول المحدود إلى كل الإدخالات في قواعد البيانات المتصلة»."
+    },
+    "search_help_step_check": {
+        "message": "عُد إلى هنا واضغط «التحقق مرة أخرى»."
+    },
+    "search_help_note": {
+        "message": "سيرى الامتداد عناوين الإدخالات وعناوين URL. لا يزال اسم المستخدم وكلمة المرور يُطلبان فقط للإدخال الذي تختاره."
+    },
+    "search_help_open": {
+        "message": "كيفية التفعيل"
+    },
+    "search_help_check": {
+        "message": "التحقق مرة أخرى"
+    },
+    "search_help_close": {
+        "message": "إغلاق"
+    },
+    "search_help_still_off": {
+        "message": "لا يزال متوقفًا. فعّل الإعداد في KeePassXC وحاول مرة أخرى."
+    },
+    "search_help_enabled": {
+        "message": "البحث في قاعدة البيانات بأكملها مفعّل."
     }
 }

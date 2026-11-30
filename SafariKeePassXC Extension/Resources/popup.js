@@ -5,7 +5,7 @@
 // only the client-generated password is shown in the generator.
 
 import { generate, strength } from "./popup-password.js";
-import { filterEntries } from "./popup-search.js";
+import { filterEntries, filterDatabaseEntries } from "./popup-search.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -49,6 +49,10 @@ let appState = "ok";
 let screen = "home";
 let pageEntries = [];
 let pageDomain = "";
+let databaseEntries = [];
+let databaseEntriesState = "idle"; // idle | loading | ready | denied | unavailable
+let databaseEntriesError = "";
+let searchHelpShown = false;
 let statusResult = null;
 let currentPassword = "";
 let totpChips = [];
@@ -229,6 +233,7 @@ function setScreen(name) {
         $("search-input").value = "";
         renderSearch();
         $("search-input").focus();
+        loadDatabaseEntries();
     }
 
     if (!animate) {
@@ -707,29 +712,203 @@ function renderGenerator() {
 
 // -- Search --
 
+const MAX_DATABASE_RESULTS = 100;
+
+async function loadDatabaseEntries() {
+    if (databaseEntriesState === "loading" || databaseEntriesState === "ready") return;
+    databaseEntriesState = "loading";
+
+    try {
+        const response = await api({ action: "get-database-entries" });
+        if (response?.success) {
+            databaseEntries = (response.result?.entries ?? []).map((entry) => ({
+                name: entry.name ?? "",
+                url: entry.url ?? "",
+                uuid: entry.uuid ?? "",
+            }));
+            databaseEntriesState = "ready";
+        } else if ((response?.error ?? "").includes("access_to_all_entries_denied")) {
+            databaseEntriesState = "denied";
+        } else {
+            databaseEntriesState = "unavailable";
+            databaseEntriesError = response?.error ?? "";
+        }
+    } catch (error) {
+        databaseEntriesState = "unavailable";
+        databaseEntriesError = String(error);
+    }
+
+    if (screen === "search") {
+        renderSearch();
+        maybeShowSearchHelp();
+    }
+}
+
+function databaseUnavailableMessage() {
+    const error = (databaseEntriesError ?? "").toLowerCase();
+    // An older KeePassXC answers with "Incorrect action"; a huge vault can hit
+    // the response cap. Both are explained by the version hint.
+    if (
+        error.includes("incorrect action")
+        || error.includes("keepassxc_error 12")
+        || error.includes("response_too_large")
+    ) {
+        return t("search_database_unsupported");
+    }
+    return friendlyError(databaseEntriesError);
+}
+
+function showSearchHelpStatus(message) {
+    const status = $("search-help-status");
+    status.textContent = message;
+    status.hidden = !message;
+}
+
+function maybeShowSearchHelp() {
+    if (searchHelpShown || databaseEntriesState !== "denied") return;
+    searchHelpShown = true;
+    openSearchHelp();
+}
+
+function openSearchHelp() {
+    const dialog = $("search-help");
+    if (!dialog || dialog.open) return;
+    showSearchHelpStatus("");
+    dialog.showModal();
+    $("search-help-check").focus();
+}
+
+function closeSearchHelp() {
+    const dialog = $("search-help");
+    if (dialog?.open) dialog.close();
+}
+
+async function checkDatabaseAccess() {
+    const button = $("search-help-check");
+    button.disabled = true;
+    showSearchHelpStatus("");
+    databaseEntriesState = "idle";
+    databaseEntries = [];
+    await loadDatabaseEntries();
+    button.disabled = false;
+
+    if (databaseEntriesState === "ready") {
+        closeSearchHelp();
+        toast(t("search_help_enabled"));
+    } else if (databaseEntriesState === "denied") {
+        showSearchHelpStatus(t("search_help_still_off"));
+    } else {
+        // Keep the instructions open; the status line explains what failed.
+        showSearchHelpStatus(databaseUnavailableMessage());
+    }
+}
+
+function entrySubtitle(entry) {
+    return [entry.login, entry.group].filter(Boolean).join(" · ");
+}
+
+function renderDatabaseRow(entry) {
+    const row = el("div", "login-row");
+    const main = el("button", "login-main");
+    main.type = "button";
+
+    const name = entry.name || entry.url || "?";
+    const avatar = el("div", "avatar", name.slice(0, 1).toUpperCase());
+    const text = el("div", "login-text");
+    text.append(el("div", "login-name", name));
+    if (entry.url) text.append(el("div", "login-sub", entry.url));
+    main.append(avatar, text);
+    main.addEventListener("click", () => fillDatabaseEntry(entry));
+    row.append(main);
+    return row;
+}
+
 function renderSearch() {
-    const query = $("search-input").value;
-    const results = filterEntries(pageEntries, query);
+    const query = $("search-input").value.trim();
+    const siteResults = filterEntries(pageEntries, query);
+    const siteUuids = new Set(siteResults.map((entry) => entry.uuid));
+    const databaseResults = query
+        ? filterDatabaseEntries(databaseEntries, query)
+            .filter((entry) => !siteUuids.has(entry.uuid))
+            .slice(0, MAX_DATABASE_RESULTS)
+        : [];
 
     $("clear-search").hidden = !query;
-    $("search-label").textContent = query
-        ? t("search_results", [String(results.length)])
-        : t("search_all");
+    $("search-denied").hidden = databaseEntriesState !== "denied";
+    $("search-unsupported").hidden = databaseEntriesState !== "unavailable";
+    if (databaseEntriesState === "unavailable") {
+        $("search-unsupported").textContent = databaseUnavailableMessage();
+    }
 
     stopTotp();
     const list = $("search-results");
     list.replaceChildren();
 
-    if (!results.length) {
+    if (!query) {
+        if (!siteResults.length) {
+            list.append(el("div", "results-empty", t("search_empty")));
+            return;
+        }
+        list.append(sectionLabel(t("search_all"), pageDomain));
+        const group = el("div", "group entries");
+        for (const entry of siteResults) group.append(renderLoginRow(entry, entrySubtitle(entry)));
+        list.append(group);
+        startTotp();
+        return;
+    }
+
+    if (!siteResults.length && !databaseResults.length) {
+        // The whole-database listing may still be on its way; don't claim
+        // "nothing found" before it arrives.
+        if (databaseEntriesState === "loading") return;
         list.append(el("div", "results-empty", t("search_empty")));
         return;
     }
 
-    for (const entry of results) {
-        const subtitle = [entry.login, entry.group].filter(Boolean).join(" · ");
-        list.append(renderLoginRow(entry, subtitle));
+    if (siteResults.length) {
+        list.append(sectionLabel(t("section_for_site"), pageDomain));
+        const group = el("div", "group entries");
+        for (const entry of siteResults) group.append(renderLoginRow(entry, entrySubtitle(entry)));
+        list.append(group);
     }
+
+    if (databaseResults.length) {
+        list.append(sectionLabel(t("search_all_entries")));
+        const group = el("div", "group entries");
+        for (const entry of databaseResults) group.append(renderDatabaseRow(entry));
+        list.append(group);
+    }
+
     startTotp();
+}
+
+async function fillDatabaseEntry(entry) {
+    try {
+        // The whole-database listing has no credentials; ask KeePassXC for the
+        // single entry by UUID. KeePassXC may show its own access confirmation.
+        const response = await api({
+            action: "get-logins",
+            url: `keepassxc://by-uuid/${entry.uuid}`,
+        });
+        if (!response?.success) {
+            // Hidden, expired or restricted entries are listed by
+            // get-database-entries but filtered out by get-logins.
+            toast(isNoLoginsFound(response?.error)
+                ? t("search_entry_unavailable")
+                : friendlyError(response?.error));
+            return;
+        }
+        const resolved = (response.result?.entries ?? [])[0];
+        // Notes and other non-login entries have no credentials. Filling them
+        // would blank the page's fields, so stop with an explanation.
+        if (!resolved || (!resolved.login && !resolved.password)) {
+            toast(t("search_entry_unavailable"));
+            return;
+        }
+        await fill({ ...resolved, name: entry.name || resolved.name });
+    } catch {
+        toast(t("error_host_app_not_running"));
+    }
 }
 
 // -- Init --
@@ -853,24 +1032,19 @@ function wireEvents() {
         $("search-input").focus();
     });
 
-    $("search-keepassxc").addEventListener("click", async () => {
-        const query = $("search-input").value.trim() || pageDomain;
-        if (!query) {
-            toast(t("search_empty"));
-            return;
-        }
-        try {
-            const response = await api({ action: "request-autotype", search: query });
-            if (!response?.success) {
-                toast(friendlyError(response?.error));
-                return;
-            }
-            // KeePassXC opens its own search / auto-type window; the popup
-            // must close so the page is the active window again.
-            window.close();
-        } catch {
-            toast(t("error_host_app_not_running"));
-        }
+    $("search-help-open").addEventListener("click", openSearchHelp);
+    $("search-help-close").addEventListener("click", closeSearchHelp);
+    $("search-help-dismiss").addEventListener("click", closeSearchHelp);
+    $("search-help-check").addEventListener("click", checkDatabaseAccess);
+    $("search-help").addEventListener("click", (event) => {
+        const dialog = event.currentTarget;
+        if (event.target !== dialog) return;
+        // Clicks on the dialog's own padding also target the dialog, so only
+        // close when the pointer is outside its rectangle (the backdrop).
+        const rect = dialog.getBoundingClientRect();
+        const inside = event.clientX >= rect.left && event.clientX <= rect.right
+            && event.clientY >= rect.top && event.clientY <= rect.bottom;
+        if (!inside) closeSearchHelp();
     });
 }
 

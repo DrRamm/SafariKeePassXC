@@ -312,21 +312,57 @@
         "message": "عنوان، صارف نام یا سائٹ"
     },
     "search_hint": {
-        "message": "اس سائٹ کے لاگ اِن تلاش کرتا ہے۔"
-    },
-    "search_in_keepassxc": {
-        "message": "KeePassXC میں تلاش کریں"
-    },
-    "search_results": {
-        "message": "ملے: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "اس سائٹ اور آپ کے پورے ڈیٹا بیس میں تلاش کرتا ہے۔"
     },
     "search_all": {
         "message": "اس سائٹ کے اندراجات"
     },
     "search_empty": {
         "message": "کچھ نہیں ملا"
+    },
+    "search_all_entries": {
+        "message": "تمام اندراجات"
+    },
+    "search_database_denied": {
+        "message": "پورے ڈیٹا بیس میں تلاش بند ہے۔"
+    },
+    "search_entry_unavailable": {
+        "message": "اس اندراج میں براؤزر کے لیے کوئی لاگ ان یا پاس ورڈ دستیاب نہیں ہے۔"
+    },
+    "search_database_unsupported": {
+        "message": "پورے ڈیٹا بیس میں تلاش دستیاب نہیں ہے۔ یقینی بنائیں کہ KeePassXC 2.8 یا نیا چل رہا ہے۔"
+    },
+    "search_help_title": {
+        "message": "پورے ڈیٹا بیس میں تلاش فعال کریں"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC کھولیں۔"
+    },
+    "search_help_step_settings": {
+        "message": "KeePassXC → ترتیبات… → براؤزر انٹیگریشن پر جائیں۔"
+    },
+    "search_help_step_toggle": {
+        "message": "«منسلک ڈیٹا بیس میں تمام اندراجات تک محدود رسائی کی اجازت دیں» کو آن کریں۔"
+    },
+    "search_help_step_check": {
+        "message": "یہاں واپس آئیں اور «دوبارہ جانچیں» دبائیں۔"
+    },
+    "search_help_note": {
+        "message": "ایکسٹینشن اندراجات کے عنوانات اور URLs دیکھے گا۔ صارف نام اور پاس ورڈ اب بھی صرف آپ کے منتخب کردہ اندراج کے لیے مانگے جائیں گے۔"
+    },
+    "search_help_open": {
+        "message": "کیسے فعال کریں"
+    },
+    "search_help_check": {
+        "message": "دوبارہ جانچیں"
+    },
+    "search_help_close": {
+        "message": "بند کریں"
+    },
+    "search_help_still_off": {
+        "message": "ابھی بھی بند ہے۔ KeePassXC میں ترتیب فعال کریں اور دوبارہ کوشش کریں۔"
+    },
+    "search_help_enabled": {
+        "message": "پورے ڈیٹا بیس میں تلاش فعال ہے۔"
     }
 }

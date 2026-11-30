@@ -334,23 +334,57 @@
         "message": "Judul, nama pengguna, atau situs"
     },
     "search_hint": {
-        "message": "Mencari login untuk situs ini."
-    },
-    "search_in_keepassxc": {
-        "message": "Cari di KeePassXC"
-    },
-    "search_results": {
-        "message": "Ditemukan: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
+        "message": "Mencari di situs ini dan seluruh basis data Anda."
     },
     "search_all": {
         "message": "Entri untuk situs ini"
     },
     "search_empty": {
         "message": "Tidak ada yang ditemukan"
+    },
+    "search_all_entries": {
+        "message": "Semua entri"
+    },
+    "search_database_denied": {
+        "message": "Pencarian seluruh basis data nonaktif."
+    },
+    "search_entry_unavailable": {
+        "message": "Entri ini tidak memiliki login atau kata sandi yang tersedia untuk browser."
+    },
+    "search_database_unsupported": {
+        "message": "Pencarian seluruh basis data tidak tersedia. Pastikan KeePassXC 2.8 atau lebih baru sedang berjalan."
+    },
+    "search_help_title": {
+        "message": "Aktifkan pencarian seluruh basis data"
+    },
+    "search_help_step_open": {
+        "message": "Buka KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "Buka KeePassXC → Pengaturan… → Integrasi Browser."
+    },
+    "search_help_step_toggle": {
+        "message": "Aktifkan «Izinkan akses terbatas ke semua entri di basis data yang terhubung»."
+    },
+    "search_help_step_check": {
+        "message": "Kembali ke sini dan ketuk «Periksa lagi»."
+    },
+    "search_help_note": {
+        "message": "Ekstensi akan melihat judul dan URL entri. Nama pengguna dan kata sandi tetap hanya diminta untuk entri yang Anda pilih."
+    },
+    "search_help_open": {
+        "message": "Cara mengaktifkan"
+    },
+    "search_help_check": {
+        "message": "Periksa lagi"
+    },
+    "search_help_close": {
+        "message": "Tutup"
+    },
+    "search_help_still_off": {
+        "message": "Masih nonaktif. Aktifkan pengaturan di KeePassXC dan coba lagi."
+    },
+    "search_help_enabled": {
+        "message": "Pencarian seluruh basis data aktif."
     }
 }

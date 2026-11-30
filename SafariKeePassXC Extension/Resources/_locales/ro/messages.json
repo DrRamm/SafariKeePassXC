@@ -334,23 +334,57 @@
         "message": "Titlu, nume de utilizator sau site"
     },
     "search_hint": {
-        "message": "Caută datele de autentificare pentru acest site."
-    },
-    "search_in_keepassxc": {
-        "message": "Caută în KeePassXC"
-    },
-    "search_results": {
-        "message": "Găsite: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
+        "message": "Caută pe acest site și în întreaga bază de date."
     },
     "search_all": {
         "message": "Intrări pentru acest site"
     },
     "search_empty": {
         "message": "Nimic găsit"
+    },
+    "search_all_entries": {
+        "message": "Toate intrările"
+    },
+    "search_database_denied": {
+        "message": "Căutarea în întreaga bază de date este dezactivată."
+    },
+    "search_entry_unavailable": {
+        "message": "Această intrare nu are un nume de utilizator sau o parolă disponibile pentru browser."
+    },
+    "search_database_unsupported": {
+        "message": "Căutarea în întreaga bază de date nu este disponibilă. Asigurați-vă că rulează KeePassXC 2.8 sau mai nou."
+    },
+    "search_help_title": {
+        "message": "Activați căutarea în întreaga bază de date"
+    },
+    "search_help_step_open": {
+        "message": "Deschideți KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "Mergeți la KeePassXC → Setări… → Integrare browser."
+    },
+    "search_help_step_toggle": {
+        "message": "Activați „Permiteți accesul limitat la toate intrările din bazele de date conectate”."
+    },
+    "search_help_step_check": {
+        "message": "Reveniți aici și apăsați „Verificați din nou”."
+    },
+    "search_help_note": {
+        "message": "Extensia va vedea titlurile și URL-urile intrărilor. Numele de utilizator și parola sunt în continuare solicitate doar pentru intrarea pe care o alegeți."
+    },
+    "search_help_open": {
+        "message": "Cum se activează"
+    },
+    "search_help_check": {
+        "message": "Verificați din nou"
+    },
+    "search_help_close": {
+        "message": "Închideți"
+    },
+    "search_help_still_off": {
+        "message": "Încă dezactivat. Activați setarea în KeePassXC și încercați din nou."
+    },
+    "search_help_enabled": {
+        "message": "Căutarea în întreaga bază de date este activată."
     }
 }

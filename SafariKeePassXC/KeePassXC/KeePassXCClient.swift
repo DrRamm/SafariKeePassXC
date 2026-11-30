@@ -35,6 +35,14 @@ struct DatabaseGroup: Sendable {
     let uuid: String
 }
 
+/// One row of KeePassXC's whole-database listing. The protocol only exposes
+/// the title, URL and UUID — never the username or the password.
+struct DatabaseEntry: Sendable, Equatable {
+    let name: String
+    let url: String
+    let uuid: String
+}
+
 // MARK: - Errors
 
 enum KeePassXCError: LocalizedError {
@@ -44,6 +52,7 @@ enum KeePassXCError: LocalizedError {
     case invalidResponse
     case responseTooLarge
     case notAssociated
+    case accessToAllEntriesDenied
     case keePassXC(code: Int, message: String)
 
     var errorDescription: String? {
@@ -60,6 +69,8 @@ enum KeePassXCError: LocalizedError {
             return "response_too_large"
         case .notAssociated:
             return "not_associated"
+        case .accessToAllEntriesDenied:
+            return "access_to_all_entries_denied"
         case .keePassXC(let code, let message):
             return "keepassxc_error \(code): \(message)"
         }
@@ -73,8 +84,10 @@ actor KeePassXCClient {
     static let shared = KeePassXCClient()
     static let bridgeVersion = "0.1"
 
-    private static let maxResponseSize = 1024 * 1024
-    private static let maxReceiveChunks = 64
+    // Large enough for a whole-database listing: KeePassXC sends every entry
+    // title/URL/UUID in one encrypted response, and base64 inflates it.
+    private static let maxResponseSize = 4 * 1024 * 1024
+    private static let maxReceiveChunks = 128
 
     private let socket = UnixSocketConnection()
     private let store = AssociationStore()
@@ -342,19 +355,43 @@ actor KeePassXCClient {
         throw KeePassXCError.invalidResponse
     }
 
-    // Opens KeePassXC's global auto-type search for the given query. This is
-    // the only way to search the whole database: the browser protocol has no
-    // "list all entries" action, only URL matching.
-    func requestAutotype(search: String) async throws {
+    // Lists every entry in the connected database as title/URL/UUID.
+    //
+    // KeePassXC 2.8+ only, and the user must enable "Allow limited access to
+    // all entries in connected databases" in the browser integration settings.
+    // Unlike auto-type, this needs no macOS accessibility permissions.
+    func databaseEntries() async throws -> [DatabaseEntry] {
         try await ensureSession()
 
-        let response = try await sendEncrypted(
-            action: "request-autotype",
-            payload: ["search": search]
-        )
+        let response: [String: Any]
+        do {
+            response = try await sendEncrypted(
+                action: "get-database-entries",
+                payload: [:]
+            )
+        } catch KeePassXCError.keePassXC(let code, let message) {
+            // 19 = ERROR_KEEPASS_ACCESS_TO_ALL_ENTRIES_DENIED
+            if code == 19 || message.localizedCaseInsensitiveContains("all entries") {
+                throw KeePassXCError.accessToAllEntriesDenied
+            }
+            // 16 = ERROR_KEEPASS_NO_GROUPS_FOUND, i.e. an empty database.
+            if code == 16 || message.localizedCaseInsensitiveContains("no groups") {
+                return []
+            }
+            throw KeePassXCError.keePassXC(code: code, message: message)
+        }
 
-        guard (response["success"] as? String) == "true" else {
-            throw KeePassXCError.invalidResponse
+        return Self.databaseEntries(from: response)
+    }
+
+    static func databaseEntries(from response: [String: Any]) -> [DatabaseEntry] {
+        let rawEntries = response["entries"] as? [[String: Any]] ?? []
+        return rawEntries.map { raw in
+            DatabaseEntry(
+                name: raw["title"] as? String ?? "",
+                url: raw["url"] as? String ?? "",
+                uuid: raw["uuid"] as? String ?? ""
+            )
         }
     }
 

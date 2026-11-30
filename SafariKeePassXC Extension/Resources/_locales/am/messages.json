@@ -312,21 +312,57 @@
         "message": "ርዕስ፣ የተጠቃሚ ስም ወይም ጣቢያ"
     },
     "search_hint": {
-        "message": "ለዚህ ጣቢያ የመግቢያ መረጃዎችን ይፈልጋል።"
-    },
-    "search_in_keepassxc": {
-        "message": "በKeePassXC ውስጥ ፈልግ"
-    },
-    "search_results": {
-        "message": "ተገኝቷል፦ $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "በዚህ ጣቢያ እና በመላው ዳታቤዝዎ ውስጥ ይፈልጋል።"
     },
     "search_all": {
         "message": "ለዚህ ጣቢያ የሚሆኑ መዝገቦች"
     },
     "search_empty": {
         "message": "ምንም አልተገኘም"
+    },
+    "search_all_entries": {
+        "message": "ሁሉም ግቤቶች"
+    },
+    "search_database_denied": {
+        "message": "በመላው ዳታቤዝ ውስጥ ፍለጋ ጠፍቷል።"
+    },
+    "search_entry_unavailable": {
+        "message": "ይህ ግቤት ለአሳሹ የሚገኝ መግቢያ ወይም የይለፍ ቃል የለውም።"
+    },
+    "search_database_unsupported": {
+        "message": "በመላው ዳታቤዝ መፈለግ አይገኝም። KeePassXC 2.8 ወይም አዲስ እየሰራ መሆኑን ያረጋግጡ።"
+    },
+    "search_help_title": {
+        "message": "በመላው ዳታቤዝ ውስጥ ፍለጋን አንቃ"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC ን ይክፈቱ።"
+    },
+    "search_help_step_settings": {
+        "message": "ወደ KeePassXC → ቅንብሮች… → የአሳሽ ውህደት ይሂዱ።"
+    },
+    "search_help_step_toggle": {
+        "message": "«በተገናኙ ዳታቤዞች ውስጥ ያሉ ሁሉም ግቤቶች ላይ የተወሰነ መዳረሻ ፍቀድ» ን አብራ።"
+    },
+    "search_help_step_check": {
+        "message": "ወደዚህ ተመልሰው «እንደገና ፈትሽ» ን ይንኩ።"
+    },
+    "search_help_note": {
+        "message": "ቅጥያው የግቤቶችን ርዕሶች እና URL ያያል። የተጠቃሚ ስም እና የይለፍ ቃል አሁንም ለመረጡት ግቤት ብቻ ይጠየቃሉ።"
+    },
+    "search_help_open": {
+        "message": "እንዴት ማንቃት እንደሚቻል"
+    },
+    "search_help_check": {
+        "message": "እንደገና ፈትሽ"
+    },
+    "search_help_close": {
+        "message": "ዝጋ"
+    },
+    "search_help_still_off": {
+        "message": "አሁንም ጠፍቷል። ቅንብሩን በKeePassXC አንብተው እንደገና ይሞክሩ።"
+    },
+    "search_help_enabled": {
+        "message": "በመላው ዳታቤዝ ውስጥ ፍለጋ በርቷል።"
     }
 }

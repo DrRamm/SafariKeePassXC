@@ -334,23 +334,57 @@
         "message": "Назва, ім’я користувача або сайт"
     },
     "search_hint": {
-        "message": "Шукає логіни для цього сайту."
-    },
-    "search_in_keepassxc": {
-        "message": "Шукати в KeePassXC"
-    },
-    "search_results": {
-        "message": "Знайдено: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
+        "message": "Шукає на цьому сайті та в усій базі."
     },
     "search_all": {
         "message": "Записи для цього сайту"
     },
     "search_empty": {
         "message": "Нічого не знайдено"
+    },
+    "search_all_entries": {
+        "message": "Усі записи"
+    },
+    "search_database_denied": {
+        "message": "Пошук по всій базі вимкнено."
+    },
+    "search_entry_unavailable": {
+        "message": "У цьому записі немає логіна або пароля, доступних браузеру."
+    },
+    "search_database_unsupported": {
+        "message": "Пошук по всій базі недоступний. Переконайтеся, що запущено KeePassXC 2.8 або новішу версію."
+    },
+    "search_help_title": {
+        "message": "Увімкніть пошук по всій базі"
+    },
+    "search_help_step_open": {
+        "message": "Відкрийте KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "Перейдіть у KeePassXC → Налаштування… → Інтеграція з браузером."
+    },
+    "search_help_step_toggle": {
+        "message": "Увімкніть «Дозволити обмежений доступ до всіх записів у підключених базах»."
+    },
+    "search_help_step_check": {
+        "message": "Поверніться сюди й натисніть «Перевірити знову»."
+    },
+    "search_help_note": {
+        "message": "Розширення бачитиме назви та URL записів. Логін і пароль, як і раніше, запитуються лише для вибраного запису."
+    },
+    "search_help_open": {
+        "message": "Як увімкнути"
+    },
+    "search_help_check": {
+        "message": "Перевірити знову"
+    },
+    "search_help_close": {
+        "message": "Закрити"
+    },
+    "search_help_still_off": {
+        "message": "Ще вимкнено. Увімкніть налаштування в KeePassXC і спробуйте знову."
+    },
+    "search_help_enabled": {
+        "message": "Пошук по всій базі увімкнено."
     }
 }

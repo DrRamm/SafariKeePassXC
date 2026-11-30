@@ -312,21 +312,57 @@
         "message": "தலைப்பு, பயனர்பெயர் அல்லது தளம்"
     },
     "search_hint": {
-        "message": "இந்தத் தளத்தின் உள்நுழைவுகளில் தேடுகிறது."
-    },
-    "search_in_keepassxc": {
-        "message": "KeePassXC இல் தேடு"
-    },
-    "search_results": {
-        "message": "கிடைத்தவை: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "இந்த தளம் மற்றும் உங்கள் முழு தரவுத்தளத்தில் தேடுகிறது."
     },
     "search_all": {
         "message": "இந்தத் தளத்திற்கான பதிவுகள்"
     },
     "search_empty": {
         "message": "எதுவும் கிடைக்கவில்லை"
+    },
+    "search_all_entries": {
+        "message": "அனைத்து உள்ளீடுகள்"
+    },
+    "search_database_denied": {
+        "message": "முழு தரவுத்தளத் தேடல் அணைக்கப்பட்டுள்ளது."
+    },
+    "search_entry_unavailable": {
+        "message": "இந்த உள்ளீட்டில் உலாவிக்கு பயனர் பெயர் அல்லது கடவுச்சொல் இல்லை."
+    },
+    "search_database_unsupported": {
+        "message": "முழு தரவுத்தளத் தேடல் கிடைக்கவில்லை. KeePassXC 2.8 அல்லது புதியது இயங்குவதை உறுதிசெய்யவும்."
+    },
+    "search_help_title": {
+        "message": "முழு தரவுத்தளத் தேடலை இயக்கவும்"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC ஐத் திறக்கவும்."
+    },
+    "search_help_step_settings": {
+        "message": "KeePassXC → அமைப்புகள்… → உலாவி ஒருங்கிணைப்புக்குச் செல்லவும்."
+    },
+    "search_help_step_toggle": {
+        "message": "«இணைக்கப்பட்ட தரவுத்தளங்களில் உள்ள அனைத்து உள்ளீடுகளுக்கும் வரையறுக்கப்பட்ட அணுகலை அனுமதி» என்பதை இயக்கவும்."
+    },
+    "search_help_step_check": {
+        "message": "இங்கே திரும்பி «மீண்டும் சரிபார்» என்பதைத் தட்டவும்."
+    },
+    "search_help_note": {
+        "message": "நீட்டிப்பு உள்ளீடுகளின் தலைப்புகளையும் URLகளையும் பார்க்கும். பயனர் பெயரும் கடவுச்சொல்லும் நீங்கள் தேர்ந்தெடுத்த உள்ளீட்டிற்கு மட்டுமே கேட்கப்படும்."
+    },
+    "search_help_open": {
+        "message": "எப்படி இயக்குவது"
+    },
+    "search_help_check": {
+        "message": "மீண்டும் சரிபார்"
+    },
+    "search_help_close": {
+        "message": "மூடு"
+    },
+    "search_help_still_off": {
+        "message": "இன்னும் அணைக்கப்பட்டுள்ளது. KeePassXC இல் அமைப்பை இயக்கி மீண்டும் முயற்சிக்கவும்."
+    },
+    "search_help_enabled": {
+        "message": "முழு தரவுத்தளத் தேடல் இயக்கத்தில் உள்ளது."
     }
 }

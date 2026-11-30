@@ -312,21 +312,57 @@
         "message": "عنوان، نام کاربری یا سایت"
     },
     "search_hint": {
-        "message": "ورودهای این سایت را جستجو می‌کند."
-    },
-    "search_in_keepassxc": {
-        "message": "جستجو در KeePassXC"
-    },
-    "search_results": {
-        "message": "یافته‌شده: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "در این سایت و کل پایگاه داده شما جستجو می‌کند."
     },
     "search_all": {
         "message": "ورودی‌های این سایت"
     },
     "search_empty": {
         "message": "چیزی یافت نشد"
+    },
+    "search_all_entries": {
+        "message": "همه ورودی‌ها"
+    },
+    "search_database_denied": {
+        "message": "جستجو در کل پایگاه داده خاموش است."
+    },
+    "search_entry_unavailable": {
+        "message": "این ورودی هیچ نام کاربری یا گذرواژه‌ای برای مرورگر ندارد."
+    },
+    "search_database_unsupported": {
+        "message": "جستجو در کل پایگاه داده در دسترس نیست. مطمئن شوید KeePassXC 2.8 یا جدیدتر در حال اجراست."
+    },
+    "search_help_title": {
+        "message": "فعال‌کردن جستجو در کل پایگاه داده"
+    },
+    "search_help_step_open": {
+        "message": "KeePassXC را باز کنید."
+    },
+    "search_help_step_settings": {
+        "message": "به KeePassXC → تنظیمات… → یکپارچه‌سازی مرورگر بروید."
+    },
+    "search_help_step_toggle": {
+        "message": "«اجازه دسترسی محدود به همه ورودی‌های پایگاه‌های داده متصل» را روشن کنید."
+    },
+    "search_help_step_check": {
+        "message": "به اینجا برگردید و «بررسی مجدد» را بزنید."
+    },
+    "search_help_note": {
+        "message": "افزونه عنوان‌ها و URL ورودی‌ها را می‌بیند. نام کاربری و گذرواژه همچنان فقط برای ورودی انتخاب‌شده درخواست می‌شوند."
+    },
+    "search_help_open": {
+        "message": "چگونه فعال کنیم"
+    },
+    "search_help_check": {
+        "message": "بررسی مجدد"
+    },
+    "search_help_close": {
+        "message": "بستن"
+    },
+    "search_help_still_off": {
+        "message": "هنوز خاموش است. تنظیم را در KeePassXC فعال کنید و دوباره امتحان کنید."
+    },
+    "search_help_enabled": {
+        "message": "جستجو در کل پایگاه داده روشن است."
     }
 }

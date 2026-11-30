@@ -312,21 +312,57 @@
         "message": "Judhul, jeneng panganggo utawa situs"
     },
     "search_hint": {
-        "message": "Nggoleki login kanggo situs iki."
-    },
-    "search_in_keepassxc": {
-        "message": "Golek ing KeePassXC"
-    },
-    "search_results": {
-        "message": "Ketemu: $COUNT$",
-        "placeholders": {
-            "count": { "content": "$1" }
-        }
+        "message": "Nggoleki situs iki lan kabeh basis data sampeyan."
     },
     "search_all": {
         "message": "Entri kanggo situs iki"
     },
     "search_empty": {
         "message": "Ora ana sing ketemu"
+    },
+    "search_all_entries": {
+        "message": "Kabeh entri"
+    },
+    "search_database_denied": {
+        "message": "Padosan kabeh basis data mati."
+    },
+    "search_entry_unavailable": {
+        "message": "Entri iki ora duwe login utawa sandhi sing kasedhiya kanggo browser."
+    },
+    "search_database_unsupported": {
+        "message": "Padosan kabeh basis data ora kasedhiya. Pesthekake KeePassXC 2.8 utawa luwih anyar lagi mlaku."
+    },
+    "search_help_title": {
+        "message": "Aktifake padosan kabeh basis data"
+    },
+    "search_help_step_open": {
+        "message": "Bukak KeePassXC."
+    },
+    "search_help_step_settings": {
+        "message": "Menyang KeePassXC → Setelan… → Integrasi Browser."
+    },
+    "search_help_step_toggle": {
+        "message": "Uripake «Ngidini akses winates menyang kabeh entri ing basis data sing disambungake»."
+    },
+    "search_help_step_check": {
+        "message": "Bali mrene lan tutul «Priksa maneh»."
+    },
+    "search_help_note": {
+        "message": "Ekstensi bakal weruh judhul lan URL entri. Jeneng panganggo lan sandhi isih mung dijaluk kanggo entri sing sampeyan pilih."
+    },
+    "search_help_open": {
+        "message": "Carane ngaktifake"
+    },
+    "search_help_check": {
+        "message": "Priksa maneh"
+    },
+    "search_help_close": {
+        "message": "Tutup"
+    },
+    "search_help_still_off": {
+        "message": "Isih mati. Uripake setelan ing KeePassXC lan coba maneh."
+    },
+    "search_help_enabled": {
+        "message": "Padosan kabeh basis data urip."
     }
 }
