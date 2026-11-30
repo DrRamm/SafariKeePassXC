@@ -183,7 +183,8 @@ caveats and the supply chain — lives in [SECURITY.md](SECURITY.md).
 - **Only KeePassXC can decrypt the traffic.** The host app speaks the KeePassXC-Browser protocol:
   X25519 key exchange plus `crypto_box` (XSalsa20-Poly1305) authenticated encryption.
 - **Only the real extension can use the bridge.** The host app verifies the connecting process's
-  code signature (bundle identifier and cdhash of the embedded `.appex`) and rejects anything else.
+  code signature (identifier and cdhash of the embedded `.appex`) and rejects anything else. The
+  extension in turn checks that the listening process is the host app executable.
 - **The extension is sandboxed.** It cannot open arbitrary files, spawn processes or reach the
   network. Its only exception is the bridge socket in `/private/tmp`; its only other way out is
   `nativeMessaging` to the containing app.

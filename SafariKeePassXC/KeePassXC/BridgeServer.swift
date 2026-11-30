@@ -196,7 +196,7 @@ actor BridgeServer {
         var noSigPipe: Int32 = 1
         setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &noSigPipe, socklen_t(MemoryLayout<Int32>.size))
 
-        var timeout = timeval(tv_sec: 140, tv_usec: 0)
+        var timeout = timeval(tv_sec: 310, tv_usec: 0)
         setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &timeout, socklen_t(MemoryLayout<timeval>.size))
         timeout = timeval(tv_sec: 15, tv_usec: 0)
         setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &timeout, socklen_t(MemoryLayout<timeval>.size))
@@ -302,7 +302,7 @@ actor BridgeServer {
 
 // MARK: - Router
 
-enum BridgeRouter {
+nonisolated enum BridgeRouter {
 
     static func handle(_ request: [String: Any]) async -> [String: Any] {
         let id = request["id"] as? Int

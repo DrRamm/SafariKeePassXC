@@ -40,12 +40,13 @@ A red CI run should block merging — enable branch protection on `main` to enfo
    - fails immediately if the tag does not match the versions from step 1;
    - builds the app (Release configuration, `ARCHS=arm64`, no signing) with
      `CODE_SIGNING_ALLOWED=NO`;
-   - ad-hoc signs the embedded `.appex` and the app. The app itself has no entitlements (macOS 26
-     rejects an app with `keychain-access-groups` at launch time); the extension is ad-hoc signed
-     with the `SafariKeePassXC Extension.ad-hoc.entitlements` file — sandbox, network client and the
-     `network-outbound` exception for the `/private/tmp` bridge socket — matching the signed build's
-     effective entitlements minus the team prefix. It still needs "Allow unsigned extensions"
-     enabled in Safari (see the README install instructions);
+   - ad-hoc signs the embedded `.appex` and the app with the hardened runtime enabled. The app
+     itself has no entitlements (macOS 26 rejects an app with `keychain-access-groups` at launch
+     time); the extension is ad-hoc signed with the
+     `SafariKeePassXC Extension.ad-hoc.entitlements` file — sandbox plus the `network-outbound`
+     exception for the `/private/tmp` bridge socket — matching the signed build's effective
+     entitlements minus the team prefix. It still needs "Allow unsigned extensions" enabled in
+     Safari (see the README install instructions);
    - verifies the app with `codesign --verify --deep --strict`;
    - packages `safarikeepassxc-<version>.zip` and writes `safarikeepassxc-<version>.zip.sha256`;
    - publishes a GitHub Release with the zip, the checksum and auto-generated release notes.

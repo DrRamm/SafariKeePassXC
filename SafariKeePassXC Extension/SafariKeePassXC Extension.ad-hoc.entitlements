@@ -4,11 +4,9 @@
 <dict>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
-	<key>com.apple.security.network.client</key>
-	<true/>
 	<key>com.apple.security.temporary-exception.sbpl</key>
 	<array>
-		<string>(allow network-outbound (subpath "/private/tmp/"))</string>
+		<string>(allow network-outbound (remote unix-socket (subpath "/private/tmp")))</string>
 	</array>
 </dict>
 </plist>

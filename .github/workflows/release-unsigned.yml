@@ -75,8 +75,8 @@ jobs:
           APP="$APP_PATH"
           APPEX="$APP/Contents/PlugIns/SafariKeePassXC Extension.appex"
           ENTITLEMENTS="SafariKeePassXC Extension/SafariKeePassXC Extension.ad-hoc.entitlements"
-          codesign --force --sign - --entitlements "$ENTITLEMENTS" "$APPEX"
-          codesign --force --sign - "$APP"
+          codesign --force --sign - --options runtime --entitlements "$ENTITLEMENTS" "$APPEX"
+          codesign --force --sign - --options runtime "$APP"
           codesign --verify --deep --strict "$APP"
           codesign -d --verbose=4 "$APP" 2>&1 | tee codesign.txt
           grep -q "Signature=adhoc" codesign.txt

@@ -35,16 +35,40 @@ enum HostBridgeConnection {
 
     private static let connectTimeout: TimeInterval = 5
     private static let sendTimeout: TimeInterval = 5
-    private static let responseTimeout: TimeInterval = 130
+    // The host may wait for the user to unlock KeePassXC, and `status` can make
+    // more than one KeePassXC round-trip (120 s each).
+    private static let responseTimeout: TimeInterval = 300
 
     // Keep in sync with BridgeSocket in the host app.
     private static var socketPath: String {
         "/private/tmp/yauheni.tech.SafariKeePassXC.bridge.\(getuid()).sock"
     }
 
+    // The executable of the app that contains this appex. The bridge socket
+    // lives in a shared directory, so before sending any credentials the
+    // extension checks that the listening process is the host app and not
+    // another local process that bound the same path.
+    private static let expectedHostExecutablePath: String? = {
+        let appURL = Bundle.main.bundleURL
+            .deletingLastPathComponent() // PlugIns
+            .deletingLastPathComponent() // Contents
+            .deletingLastPathComponent() // .app
+        guard appURL.pathExtension == "app" else { return nil }
+        let executableURL = Bundle(url: appURL)?.executableURL
+            ?? appURL.appendingPathComponent(
+                "Contents/MacOS/\(appURL.deletingPathExtension().lastPathComponent)"
+            )
+        return executableURL.resolvingSymlinksInPath().path
+    }()
+
     static func roundTrip(_ request: [String: Any]) async throws -> [String: Any] {
         let fd = try await connect(to: socketPath)
         defer { close(fd) }
+
+        guard verifyHost(fd) else {
+            throw HostBridgeError.hostAppNotRunning
+        }
+
         setTimeout(fd, option: SO_SNDTIMEO, seconds: sendTimeout)
         setTimeout(fd, option: SO_RCVTIMEO, seconds: responseTimeout)
         let body = try JSONSerialization.data(withJSONObject: request)
@@ -68,7 +92,26 @@ enum HostBridgeConnection {
 
     // MARK: Primitives
 
-    private static let cwdLock = NSLock()
+    private static func verifyHost(_ fd: Int32) -> Bool {
+        guard let expected = expectedHostExecutablePath else { return false }
+
+        var token = audit_token_t()
+        var tokenLength = socklen_t(MemoryLayout<audit_token_t>.size)
+        guard getsockopt(fd, SOL_LOCAL, LOCAL_PEERTOKEN, &token, &tokenLength) == 0 else {
+            return false
+        }
+
+        // audit_token_t.val[5] is the peer PID.
+        let pid = Int32(bitPattern: token.val.5)
+        var buffer = [CChar](repeating: 0, count: 4096)
+        let length = proc_pidpath(pid, &buffer, UInt32(buffer.count))
+        guard length > 0 else { return false }
+
+        let peer = URL(fileURLWithPath: String(cString: buffer))
+            .resolvingSymlinksInPath()
+            .path
+        return peer == expected
+    }
 
     private static func connect(to path: String) async throws -> Int32 {
         try await performBlocking {
@@ -83,40 +126,21 @@ enum HostBridgeConnection {
             var noSigPipe: Int32 = 1
             setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &noSigPipe, socklen_t(MemoryLayout<Int32>.size))
 
-            let directory = (path as NSString).deletingLastPathComponent
-            let name = (path as NSString).lastPathComponent
-
-            cwdLock.lock()
-            defer { cwdLock.unlock() }
-
-            let savedCwd = open(".", O_RDONLY)
-            guard savedCwd >= 0 else {
-                close(fd)
-                throw HostBridgeError.transportFailed(String(cString: strerror(errno)))
-            }
-            defer { close(savedCwd) }
-
-            guard chdir(directory) == 0 else {
-                close(fd)
-                throw HostBridgeError.hostAppNotRunning
-            }
-            defer { fchdir(savedCwd) }
-
             var addr = sockaddr_un()
             addr.sun_family = sa_family_t(AF_UNIX)
 
-            let nameBytes = Array(name.utf8)
+            let pathBytes = Array(path.utf8)
             let capacity = MemoryLayout.size(ofValue: addr.sun_path)
-            guard nameBytes.count < capacity else {
+            guard pathBytes.count < capacity else {
                 close(fd)
                 throw HostBridgeError.transportFailed("path_too_long")
             }
             withUnsafeMutableBytes(of: &addr.sun_path) { rawBuffer in
                 let buffer = rawBuffer.bindMemory(to: UInt8.self)
-                for (index, byte) in nameBytes.enumerated() {
+                for (index, byte) in pathBytes.enumerated() {
                     buffer[index] = byte
                 }
-                buffer[nameBytes.count] = 0
+                buffer[pathBytes.count] = 0
             }
 
             // Non-blocking connect so a full listen backlog can't hang us;

@@ -40,8 +40,9 @@ Safari Extension (sandboxed)  <--Unix socket-->  Host App (BridgeServer)  <--Uni
 - **Host app ↔ KeePassXC:** encrypted with the KeePassXC-Browser protocol (NaCl `crypto_box`).
 - **Safari extension ↔ host app:** a local Unix socket in `/private/tmp`, the only fixed location
   both the unsandboxed host app and the sandboxed extension can reach. The host checks the peer's
-  code signature (bundle identifier and cdhash of the embedded `.appex`) before serving a request;
-  the messages on this link are *not* encrypted a second time. They never leave your Mac.
+  code signature (identifier and cdhash of the embedded `.appex`) before serving a request, and the
+  extension checks that the listening process is the host app executable; the messages on this link
+  are *not* encrypted a second time. They never leave your Mac.
 - **Clipboard:** generated passwords and TOTP codes you copy from the popup are placed on the system
   clipboard and stay there until something else is copied. Clipboard managers or Universal
   Clipboard (Handoff) may keep or sync them.
@@ -57,9 +58,13 @@ Everything listed here can be checked against the source in this repository.
   never sees KeePassXC's private key.
 - **Only the real extension can use the bridge.** The socket lives in `/private/tmp`, so any local
   process can reach it, but the host reads the peer's audit token and verifies its code signature:
-  the bundle identifier must be `yauheni.tech.SafariKeePassXC.Extension` and the cdhash must match
-  the embedded `.appex` that ships inside the app bundle. A connection that fails this check is
-  rejected before any request is processed (`SafariKeePassXC/KeePassXC/BridgeServer.swift`).
+  the identifier and cdhash must match the embedded `.appex` that ships inside the app bundle. A
+  connection that fails this check is rejected before any request is processed
+  (`SafariKeePassXC/KeePassXC/BridgeServer.swift`).
+- **The extension checks the host too.** Before sending a request, it reads the server's audit token
+  and verifies that the listening process is the executable of the app that contains the appex
+  (`SafariKeePassXC Extension/HostBridgeConnection.swift`). Another local process cannot simply bind
+  the socket and receive credentials.
 - **The extension is sandboxed.** It cannot open arbitrary files, spawn processes, or reach the
   network. Its only exception is `network-outbound` to `/private/tmp` for the bridge socket; its
   only other way out is `nativeMessaging` to the containing app.
